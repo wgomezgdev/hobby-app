@@ -38,7 +38,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'bible-text',
-              expiration: { maxEntries: 80 },
+              expiration: { maxEntries: 300 },
               cacheableResponse: { statuses: [200] },
             },
           },

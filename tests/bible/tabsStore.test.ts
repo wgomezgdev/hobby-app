@@ -63,3 +63,40 @@ describe('bible tabs store', () => {
     expect(useBibleTabs.getState().fontScale).toBe(0.8);
   });
 });
+
+describe('bible versions per tab', () => {
+  beforeEach(() => useBibleTabs.setState({ tabs: [], activeId: null, fontScale: 1, versionId: 'rv1909' }));
+
+  it('new tabs inherit the active tab version', () => {
+    const s = useBibleTabs.getState();
+    s.openTab({ bookId: 'JHN', chapter: 1, versionId: 'kjv' });
+    s.openTab({ bookId: 'JHN', chapter: 2 });
+    expect(useBibleTabs.getState().tabs.map(t => t.versionId)).toEqual(['kjv', 'kjv']);
+  });
+
+  it('setVersion changes only the active tab and the default', () => {
+    const s = useBibleTabs.getState();
+    s.openTab({ bookId: 'GEN', chapter: 1 });
+    s.openTab({ bookId: 'EXO', chapter: 1 });
+    s.setVersion('web');
+    const { tabs, versionId } = useBibleTabs.getState();
+    expect(tabs.map(t => t.versionId)).toEqual(['rv1909', 'web']);
+    expect(versionId).toBe('web');
+  });
+
+  it('rejects unknown versions', () => {
+    const s = useBibleTabs.getState();
+    s.openTab({ bookId: 'GEN', chapter: 1 });
+    s.setVersion('nope');
+    expect(useBibleTabs.getState().tabs[0].versionId).toBe('rv1909');
+    s.openTab({ bookId: 'GEN', chapter: 2, versionId: 'nope' });
+    expect(useBibleTabs.getState().tabs[1].versionId).toBe('rv1909');
+  });
+
+  it('goTo keeps the tab version', () => {
+    const s = useBibleTabs.getState();
+    s.openTab({ bookId: 'GEN', chapter: 1, versionId: 'asv' });
+    s.goTo({ bookId: 'PSA', chapter: 1 });
+    expect(useBibleTabs.getState().tabs[0].versionId).toBe('asv');
+  });
+});

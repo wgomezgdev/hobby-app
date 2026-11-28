@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Avatar, Box, Card, CardActionArea, Chip, LinearProgress, Skeleton, Typography } from '@mui/material';
-import { AutoStories } from '@mui/icons-material';
+import { AutoStories, MenuBook } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useHomeData } from '../../hooks/useHomeData';
@@ -117,6 +117,16 @@ export function HomePage() {
           </Card>
         ))}
       </Box>
+
+      <Card sx={{ mb: 3 }}>
+        <CardActionArea onClick={() => navigate('/bible')} sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: 'flex-start' }}>
+          <MenuBook color="primary" />
+          <Box>
+            <Typography variant="subtitle2" fontWeight={700}>{t('home.bibleTitle')}</Typography>
+            <Typography variant="caption" color="text.secondary">{t('home.bibleSubtitle')}</Typography>
+          </Box>
+        </CardActionArea>
+      </Card>
 
       <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1.5 }}>{t('home.currentlyReading')}</Typography>
       {readingBooks.length > 0 ? (

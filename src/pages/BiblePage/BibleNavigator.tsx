@@ -14,15 +14,17 @@ interface Props {
   onSelect: (ref: { bookId: string; chapter: number; verse?: number }) => void;
   /** Number of verses of a chapter when known, to offer the verse step. */
   getVerseCount: (bookId: string, chapter: number) => Promise<number | null>;
+  /** Language used for book names (the language of the version being read). */
+  language: string;
 }
 
 type Step = 'book' | 'chapter' | 'verse';
 
 const normalize = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export function BibleNavigator({ open, onClose, onSelect, getVerseCount }: Props) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language;
+export function BibleNavigator({ open, onClose, onSelect, getVerseCount, language }: Props) {
+  const { t } = useTranslation();
+  const lang = language;
   const [step, setStep] = useState<Step>('book');
   const [testament, setTestament] = useState<Testament>('OT');
   const [query, setQuery] = useState('');
