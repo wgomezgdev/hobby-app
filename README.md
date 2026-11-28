@@ -2,7 +2,7 @@
 
 A personal reading tracker PWA built with React, TypeScript, and MUI. Track your books, log reading sessions, save quotes, rate what you've read, and keep your library in sync across devices.
 
-**Current version: v0.17.1**
+**Current version: v0.18.0**
 
 ---
 
@@ -28,6 +28,12 @@ A personal reading tracker PWA built with React, TypeScript, and MUI. Track your
 ### Ratings & Ranking
 - Rate finished books 1–5 stars with an optional review
 - Ranking page sorted by stars or recently finished
+
+### Bible reader
+- Multiple passages open at once in tabs (persisted between visits)
+- Book / chapter / verse navigator with accent-insensitive book search, previous/next chapter, adjustable text size
+- Text sources are pluggable (`src/bible/provider.ts`). The default is **Reina-Valera 1909 (public domain)**; Reina-Valera 1960 is copyrighted and needs a license (see below)
+- Install the text once: download the *spaRV1909* USFM zip from [ebible.org](https://ebible.org), unzip it and run `node scripts/import-bible.mjs <folder>` (writes `public/bible/rv1909/`)
 
 ### Statistics
 - Annual reading count vs. goal
@@ -109,6 +115,10 @@ npm run typecheck  # TypeScript check only
 ---
 
 ## Changelog
+
+### v0.18.0
+- New Bible module (`/bible`, linked from Profile): multi-passage tabs, book/chapter/verse navigator, offline-cached text
+- Provider interface for the Bible text; Reina-Valera 1909 (public domain) via `scripts/import-bible.mjs`; Reina-Valera 1960 pending license from American Bible Society
 
 ### v0.17.1
 - Removed the Gemini integration: AI cover scan, AI discussion questions, "Catch up" summaries and AI capsule summaries

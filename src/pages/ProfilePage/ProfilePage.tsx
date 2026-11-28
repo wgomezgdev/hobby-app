@@ -4,7 +4,7 @@ import {
   DialogContent, DialogContentText, DialogTitle, Divider, Snackbar,
   Typography,
 } from '@mui/material';
-import { CloudDownload, CloudUpload, ImageSearch, Logout, Settings } from '@mui/icons-material';
+import { CloudDownload, CloudUpload, ImageSearch, Logout, MenuBook, Settings } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
@@ -184,6 +184,15 @@ export function ProfilePage() {
       <Divider sx={{ mb: 3 }} />
 
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Button
+          variant="text"
+          startIcon={<MenuBook />}
+          onClick={() => navigate('/bible')}
+          fullWidth
+          sx={{ justifyContent: 'flex-start' }}
+        >
+          {t('bible.profileLink')}
+        </Button>
         <Button
           variant="text"
           startIcon={<Settings />}

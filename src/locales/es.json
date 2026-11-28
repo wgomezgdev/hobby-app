@@ -449,5 +449,32 @@
       "members": "Miembros del club",
       "read": "leído"
     }
+  },
+  "bible": {
+    "title": "Biblia",
+    "navigate": "Ir a un pasaje",
+    "newTab": "Nueva pestaña",
+    "closeTab": "Cerrar pestaña",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "fontSmaller": "Texto más pequeño",
+    "fontLarger": "Texto más grande",
+    "retry": "Reintentar",
+    "loadError": "No se pudo cargar este capítulo. Revisa tu conexión e inténtalo de nuevo.",
+    "notInstalled": "El texto bíblico aún no está instalado. Ejecuta el script de importación para añadirlo (ver README).",
+    "profileLink": "Biblia",
+    "nav": {
+      "book": "Elige un libro",
+      "back": "Atrás",
+      "close": "Cerrar",
+      "search": "Buscar libros",
+      "oldTestament": "Antiguo Testamento",
+      "newTestament": "Nuevo Testamento",
+      "chaptersCount_one": "{{count}} capítulo",
+      "chaptersCount_other": "{{count}} capítulos",
+      "noResults": "No se encontraron libros",
+      "wholeChapter": "Capítulo completo",
+      "versesUnavailable": "Lista de versículos no disponible."
+    }
   }
 }

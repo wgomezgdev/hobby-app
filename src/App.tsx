@@ -1,3 +1,4 @@
+import { BiblePage } from './pages/BiblePage/BiblePage';
 import { BrowserRouter, Route, Routes, Link } from 'react-router-dom';
 import { CssBaseline, ThemeProvider, Box, Typography } from '@mui/material';
 import { appTheme } from './theme/theme';
@@ -40,6 +41,7 @@ export default function App() {
             <Route path="/books/:id/sessions/new" element={<LogSessionPage />} />
             <Route path="/ranking" element={<RankingPage />} />
             <Route path="/stats" element={<StatsPage />} />
+            <Route path="/bible" element={<BiblePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/clubs" element={<ClubsPage />} />
