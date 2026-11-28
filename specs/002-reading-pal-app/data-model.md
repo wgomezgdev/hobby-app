@@ -179,6 +179,14 @@ WANT_TO_READ
 
 ---
 
+## Local UI state outside Dexie (`localStorage`)
+
+| Key | Owner | Content | In snapshot / cloud sync? |
+|---|---|---|---|
+| `reading-pal.bible.tabs` | Bible module (`src/bible/tabsStore.ts`, schema v2) | `{ tabs: [{id, bookId, chapter, verse?, versionId}], activeId, fontScale, versionId }` | No |
+
+Bible text itself is static files under `public/bible/<versionId>/` (see `specs/003-bible-module/plan.md`).
+
 ## Snapshot Format (export/import)
 
 ```typescript

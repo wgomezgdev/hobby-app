@@ -6,6 +6,8 @@
 
 **Status**: Draft
 
+> **Related feature specs**: [003 — Bible Module](../003-bible-module/spec.md) (implemented v0.18.0–v0.19.0; RVR1960 pending license).
+
 ## User Scenarios & Testing
 
 ### User Story 8 - App Version Display (Priority: P1)

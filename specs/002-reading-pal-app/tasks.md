@@ -6,6 +6,8 @@
 
 **Tests**: Not requested — test tasks excluded.
 
+> Bible module tasks are tracked separately in [`specs/003-bible-module/tasks.md`](../003-bible-module/tasks.md).
+
 **Organization**: Tasks are grouped by user story to enable independent implementation and
 testing of each story.
 
@@ -1531,7 +1533,8 @@ tunables. Mark them *Sensitive* in Vercel and use separate keys for Production a
 - [ ] T289 [P2] Manual verification and release
   - On a Vercel preview: confirm the key is absent from the bundle and network calls; try
     cross-user and non-member requests; exceed a quota; disable with `AI_ENABLED`
-  - Bump `package.json` to `0.18.0` (new feature)
+  - Bump `package.json` to the next minor version (new feature; the app was at `0.19.0` after the Bible module,
+    so this release is `0.20.0` unless other releases ship first)
 
 ### Dependencies and order
 

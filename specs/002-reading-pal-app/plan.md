@@ -6,6 +6,15 @@
 
 ---
 
+## Other feature specs
+
+| Spec | Feature | Status |
+|---|---|---|
+| [`specs/003-bible-module/`](../003-bible-module/spec.md) | Bible reader: tabs, navigator, language/version selector (RV1909, KJV, WEB, ASV bundled) | ✅ v0.19.0 · RVR1960 pending license ([licensing.md](../003-bible-module/licensing.md)) |
+
+Current app version: **0.19.0**. Local-only UI state for the Bible module lives in `localStorage`
+(`reading-pal.bible.tabs`), not in Dexie, and is not part of snapshots or cloud sync.
+
 ## Summary
 
 The Reading Pal web SPA (v0.5.0) has a complete core feature set (FR-001–FR-032, US1–US9).
