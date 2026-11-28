@@ -19,6 +19,7 @@
 | `/books/:id/sessions/new` | `LogSessionPage` | Log a reading session |
 | `/ranking` | `RankingPage` | Rated books sorted by stars desc |
 | `/settings` | `SettingsPage` | Snapshot export / import |
+| `/bible` | `BiblePage` | Bible reader (spec 003). Tabs/version/text size are local state in `localStorage`, not in the URL. Linked from Home and Profile; bottom-nav highlights Profile |
 
 ---
 

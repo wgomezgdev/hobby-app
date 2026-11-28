@@ -9,7 +9,7 @@ A personal reading tracker PWA built with React, TypeScript, and MUI. Track your
 ## Features
 
 ### Library management
-- Add books manually or by scanning a cover photo
+- Add books manually
 - Search and set covers online from Google Books or Open Library
 - Bulk "Find missing covers" scan — auto-fetches covers for all books without one
 - Filter by status (Reading, Want to Read, Finished) and sort by recent, title, or author
@@ -56,6 +56,10 @@ A personal reading tracker PWA built with React, TypeScript, and MUI. Track your
 - English and Spanish (auto-detected from browser)
 
 ---
+
+## Specifications
+
+Feature specs live in `specs/`: `002-reading-pal-app/` (core app, clubs, secure-AI plan) and `003-bible-module/` (Bible reader, version licensing decisions).
 
 ## Tech stack
 
