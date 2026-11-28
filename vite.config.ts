@@ -33,6 +33,16 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,woff2}'],
         runtimeCaching: [
           {
+            // Public-domain Bible text (see scripts/import-bible.mjs): cache for offline reading.
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/bible/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'bible-text',
+              expiration: { maxEntries: 80 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/books\.google\.com\/books\/content/,
             handler: 'CacheFirst',
             options: {

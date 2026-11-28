@@ -9,7 +9,7 @@ function getActiveTab(pathname: string): string {
   if (pathname.startsWith('/library') || pathname.startsWith('/books') || pathname === '/ranking') return '/library';
   if (pathname.startsWith('/clubs')) return '/clubs';
   if (pathname === '/stats') return '/stats';
-  if (pathname === '/profile' || pathname === '/settings') return '/profile';
+  if (pathname === '/profile' || pathname === '/settings' || pathname === '/bible') return '/profile';
   return '/';
 }
 

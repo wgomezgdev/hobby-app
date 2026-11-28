@@ -449,5 +449,32 @@
       "members": "Club members",
       "read": "read"
     }
+  },
+  "bible": {
+    "title": "Bible",
+    "navigate": "Go to passage",
+    "newTab": "New tab",
+    "closeTab": "Close tab",
+    "prev": "Previous",
+    "next": "Next",
+    "fontSmaller": "Smaller text",
+    "fontLarger": "Larger text",
+    "retry": "Retry",
+    "loadError": "Couldn't load this chapter. Check your connection and try again.",
+    "notInstalled": "The Bible text isn't installed yet. Run the import script to add it (see README).",
+    "profileLink": "Bible",
+    "nav": {
+      "book": "Choose a book",
+      "back": "Back",
+      "close": "Close",
+      "search": "Search books",
+      "oldTestament": "Old Testament",
+      "newTestament": "New Testament",
+      "chaptersCount_one": "{{count}} chapter",
+      "chaptersCount_other": "{{count}} chapters",
+      "noResults": "No books found",
+      "wholeChapter": "Whole chapter",
+      "versesUnavailable": "Verse list unavailable."
+    }
   }
 }
