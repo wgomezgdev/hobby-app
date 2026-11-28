@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Converts a "books[].chapters[].verses[].html" JSON Bible (the format of the public-domain
-// RV1909 file used for testing) into the app's per-book files.
+// Converts a JSON Bible into the app's per-book files. Two input shapes are supported:
+//  - { books: [{ chapters: [{ number, verses: [{ number, html }] }] }] }   (RV1909 file)
+//  - [{ abbrev, name, chapters: string[][] }]                              (thiagobodruk/bible)
 //
 //   node scripts/import-bible-json.mjs <file.json> [--id rv1909] [--out public/bible/rv1909]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -19,14 +20,20 @@ const strip = (h) => h
   .replace(/<sup>.*?<\/sup>/g, '')
   .replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/\s+([,.;:!?])/g, '$1')
   .replace(/\s+/g, ' ').trim();
 
 const data = JSON.parse(readFileSync(file, 'utf8'));
-if (data.books.length !== 66) { console.error(`Expected 66 books, got ${data.books.length}`); process.exit(2); }
+const rawBooks = Array.isArray(data) ? data : data.books;
+if (rawBooks.length !== 66) { console.error(`Expected 66 books, got ${rawBooks.length}`); process.exit(2); }
+// Normalise the array-of-strings shape to the verses shape.
+const books = Array.isArray(data)
+  ? rawBooks.map(b => ({ chapters: b.chapters.map((c, ci) => ({ number: ci + 1, verses: c.map((t, vi) => ({ number: vi + 1, html: t })) })) }))
+  : rawBooks;
 
 mkdirSync(out, { recursive: true });
 let chapters = 0, verses = 0, problems = 0;
-data.books.forEach((book, i) => {
+books.forEach((book, i) => {
   const chs = book.chapters.map((c, ci) => {
     if (c.number !== ci + 1) { console.warn(`${IDS[i]}: chapter order ${c.number} at ${ci + 1}`); problems++; }
     const arr = [];

@@ -14,7 +14,7 @@ interface Props {
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; verses: string[] };
 
 export function BiblePassage({ tab, provider, fontScale }: Props) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [state, setState] = useState<State>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const verseRefs = useRef<Record<number, HTMLElement | null>>({});
@@ -51,7 +51,7 @@ export function BiblePassage({ tab, provider, fontScale }: Props) {
   return (
     <Box>
       <Typography variant="h6" component="h2" sx={{ mb: 1.5 }}>
-        {bookName(tab.bookId, i18n.language)} {tab.chapter}
+        {bookName(tab.bookId, provider.version.language)} {tab.chapter}
       </Typography>
       <Box sx={{ fontSize: `${fontScale}rem`, lineHeight: 1.8 }}>
         {state.verses.map((text, i) => {

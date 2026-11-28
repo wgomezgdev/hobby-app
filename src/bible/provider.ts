@@ -7,6 +7,8 @@ export interface BibleVersionInfo {
   id: string;
   name: string;
   abbreviation: string;
+  /** Language of the text (also used for book names). */
+  language: 'es' | 'en';
   /** Copyright / attribution line that must be shown with the text. */
   copyright: string;
 }

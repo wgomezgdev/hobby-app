@@ -24,7 +24,9 @@
     "notReading": "You are not reading anything right now",
     "startReading": "Start reading →",
     "completed": "Completed ({{count}})",
-    "pageOf": "Page {{current}} of {{total}}"
+    "pageOf": "Page {{current}} of {{total}}",
+    "bibleTitle": "Bible",
+    "bibleSubtitle": "Read in tabs, switch version and language"
   },
   "library": {
     "filter": {
@@ -475,6 +477,12 @@
       "noResults": "No books found",
       "wholeChapter": "Whole chapter",
       "versesUnavailable": "Verse list unavailable."
+    },
+    "language": "Language",
+    "version": "Version",
+    "languages": {
+      "es": "Español",
+      "en": "English"
     }
   }
 }
