@@ -33,7 +33,7 @@ A personal reading tracker PWA built with React, TypeScript, and MUI. Track your
 - Multiple passages open at once in tabs (persisted between visits)
 - Book / chapter / verse navigator with accent-insensitive book search, previous/next chapter, adjustable text size
 - Text sources are pluggable (`src/bible/provider.ts`). The default is **Reina-Valera 1909 (public domain)**; Reina-Valera 1960 is copyrighted and needs a license (see below)
-- Install the text once: download the *spaRV1909* USFM zip from [ebible.org](https://ebible.org), unzip it and run `node scripts/import-bible.mjs <folder>` (writes `public/bible/rv1909/`)
+- The full Reina-Valera 1909 text is bundled in `public/bible/rv1909/` (66 books, 1189 chapters, 31,084 verses). Regenerate from a JSON file with `node scripts/import-bible-json.mjs <file>`, or from USFM: download the *spaRV1909* USFM zip from [ebible.org](https://ebible.org), unzip it and run `node scripts/import-bible.mjs <folder>` (writes `public/bible/rv1909/`)
 
 ### Statistics
 - Annual reading count vs. goal
@@ -118,6 +118,7 @@ npm run typecheck  # TypeScript check only
 
 ### v0.18.0
 - New Bible module (`/bible`, linked from Profile): multi-passage tabs, book/chapter/verse navigator, offline-cached text
+- Bundled full Reina-Valera 1909 text for testing
 - Provider interface for the Bible text; Reina-Valera 1909 (public domain) via `scripts/import-bible.mjs`; Reina-Valera 1960 pending license from American Bible Society
 
 ### v0.17.1
