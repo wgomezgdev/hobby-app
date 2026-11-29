@@ -2,7 +2,7 @@
 
 A personal reading tracker PWA built with React, TypeScript, and MUI. Track your books, log reading sessions, save quotes, rate what you've read, and keep your library in sync across devices.
 
-**Current version: v0.19.0**
+**Current version: v0.19.1**
 
 ---
 
@@ -120,6 +120,10 @@ npm run typecheck  # TypeScript check only
 ---
 
 ## Changelog
+
+### v0.19.1
+- Fix the bottom navigation on phones: tabs no longer spill past the screen edges and the add button is centred in its gap
+- Remove the duplicate floating add button from the Library page (it overlapped the bottom bar)
 
 ### v0.19.0
 - Bible: choose language and version (RV1909, KJV, WEB, ASV); each tab remembers its own version, so passages can be compared side by side in tabs

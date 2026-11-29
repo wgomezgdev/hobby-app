@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 import {
-  Box, Chip, Fab, Grid, MenuItem, Select, Stack, Typography, FormControl, InputLabel,
+  Box, Chip, Grid, MenuItem, Select, Stack, Typography, FormControl, InputLabel,
 } from '@mui/material';
-import { Add, MenuBook } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+import { MenuBook } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import { useAllBooks } from '../../hooks/useBooks';
 import { useLibraryUiStore, type FilterValue, type SortValue } from '../../stores/libraryUiStore';
@@ -21,7 +20,6 @@ function applyFilterAndSort(books: Book[], filter: FilterValue, sort: SortValue)
 }
 
 export function LibraryPage() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const allBooks = useAllBooks();
   const { filter, sort, setFilter, setSort } = useLibraryUiStore();
@@ -95,15 +93,6 @@ export function LibraryPage() {
           ))}
         </Grid>
       )}
-
-      <Fab
-        color="primary"
-        aria-label={t('nav.addBook')}
-        onClick={() => navigate('/books/new')}
-        sx={{ position: 'fixed', bottom: 24, right: 24 }}
-      >
-        <Add />
-      </Fab>
     </Box>
   );
 }
