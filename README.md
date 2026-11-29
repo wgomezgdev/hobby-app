@@ -132,7 +132,7 @@ npm run typecheck  # TypeScript check only
 - Provider interface for the Bible text; Reina-Valera 1909 (public domain) via `scripts/import-bible.mjs`; Reina-Valera 1960 pending license from American Bible Society
 
 ### v0.17.1
-- Removed the Gemini integration: AI cover scan, AI discussion questions, "Catch up" summaries and AI capsule summaries
+- Removed the AI integration: cover scan, discussion questions, "Catch up" summaries and AI capsule summaries
 - Milestone prompts (25/50/75%) now use a fixed reflection question
 - New club capsules no longer include an AI summary (existing ones still display it)
 

@@ -108,7 +108,7 @@ export interface ClubDiscussionTopic {
   description?: string;         // optional longer context
   createdAt: number;            // Unix timestamp (ms)
   replyCount: number;           // denormalized count; incremented on each reply
-  isAiGenerated: boolean;       // true when pre-filled from Gemini suggestion
+  isAiGenerated: boolean;       // reserved: true when pre-filled by an AI suggestion (always false today)
 }
 
 // ─── ClubReply ─────────────────────────────────────────────────────────────
@@ -154,7 +154,7 @@ export interface ClubCapsule {
   memberCount: number;
   totalPosts: number;           // count of all posts in the feed at closure
   totalReactions: number;       // sum of all reaction counts at closure
-  generatedSummary: string;     // Gemini-generated narrative; fallback string if API failed
+  generatedSummary: string;     // reserved: AI-generated narrative; empty string today (older capsules may have one)
   summaryGeneratedAt: number;   // Unix timestamp (ms) of capsule creation
   memberSnapshots: CapsuleMemberSnapshot[];
 }
@@ -280,7 +280,7 @@ reaction document. On removal, the transaction decrements the count and deletes 
 | `description` | `string?` | Optional longer context |
 | `createdAt` | `number` | Unix timestamp (ms) |
 | `replyCount` | `number` | Denormalized; incremented on each reply |
-| `isAiGenerated` | `boolean` | True when pre-filled from Gemini |
+| `isAiGenerated` | `boolean` | True when pre-filled from an AI service |
 
 ---
 
@@ -313,7 +313,7 @@ Document ID is the `clubId` — one capsule per club.
 | `memberCount` | `number` | Final member count |
 | `totalPosts` | `number` | Total posts in feed at closure |
 | `totalReactions` | `number` | Sum of all reaction counts |
-| `generatedSummary` | `string` | Gemini narrative or fallback string |
+| `generatedSummary` | `string` | AI narrative or fallback string |
 | `summaryGeneratedAt` | `number` | Unix timestamp (ms) |
 | `memberSnapshots` | `CapsuleMemberSnapshot[]` | Final state per member |
 
@@ -479,12 +479,12 @@ max 5 attempts). Collision probability at 1,000 clubs is ~0.00093% — effective
 
 ---
 
-## Gemini Prompts: Enriched Feed Features
+## Reference Prompts: Enriched Feed Features
 
-> **Status (v0.17.1)**: not used by the app right now — the client-side Gemini calls were
-> removed. When AI returns (`tasks.md` Phase 36) these prompts become **server-side templates**
-> (`api/_lib/prompts.ts`): the client never sends prompt text, book title/author are read from
-> the club document by the server, and any club content is passed as delimited, untrusted data
+> **Status**: not used by the app — AI features were removed in v0.17.1 and are future/unscheduled
+> (`tasks.md` Phase 36). These prompts are kept as reference material. If AI returns they must become
+> **server-side templates**: the client never sends prompt text, book title/author are read from the
+> club document by the server, and any club content is passed as delimited, untrusted data
 > (FR-050, FR-052).
 
 ### Milestone Check-In Prompt

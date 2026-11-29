@@ -613,13 +613,13 @@ T031 TagInput         ──┘                   T035 StarRating     ──┘
 | Phase 21 — Home Screen | T135–T137 | 3 of 3 | ✅ done |
 | Phase 22 — Pace Stats | T138–T139 | 2 of 2 | ✅ done |
 | Phase 23 — Stats Screen | T140–T146 | 7 of 7 | ✅ done |
-| Phase 14 — AI Cover Scan (Gemini) | T097–T106 | 7 of 10 | ⏪ removed in v0.17.1 → Phase 36 |
-| Phase 15 — AI Reading Summary (Gemini) | T107–T111 | 3 of 5 | ⏳ future (must reuse Phase 36 proxy) |
+| Phase 14 — AI Cover Scan | T097–T106 | — | ⏪ removed in v0.17.1 (not planned) |
+| Phase 15 — AI Reading Summary | T107–T111 | — | ⏳ future (not scheduled) |
 | Phase 16 — Supabase Cloud Sync | T112–T120 | 5 of 9 | ⏳ deferred (replaced by Phase 26) |
 | Phase 24 — Goodreads Library Import | T147–T151 | 4 of 5 | ✅ done |
 | Phase 25 — Stats: Session Activity + Genre Year Fix | T152–T155 | 4 of 4 | ✅ done |
 | Phase 26 — Firebase Auth + Firestore Sync | T156–T162 | 7 of 7 | ✅ done |
-| Phase 36 — Secure AI Support (Gemini, server-side) | T270–T289 | — (11 P1 / 9 P2) | ⏳ PLANNED (pending) |
+| Phase 36 — AI Capabilities | T270–T289 (reserved) | — | ⏳ future (not scheduled) |
 
 ---
 
@@ -758,111 +758,30 @@ re-running import skips all existing books.
 
 ---
 
-## Phase 14: User Story 10 — AI Book Cover Scan ⏪ REMOVED in v0.17.1 (re-implementation: Phase 36)
+## Phase 14: User Story 10 — AI Book Cover Scan ⏪ REMOVED in v0.17.1
 
-> **Removed in v0.17.1.** The implementation below called Gemini from the browser with
-> `VITE_GEMINI_API_KEY` (exposed in the public bundle). Setup tasks T097–T099 (key as a
-> `VITE_` variable) are **superseded** by Phase 36 (server-only key). T100–T103 describe the
-> behavior to restore, but through the secure proxy (`T278`/`T279`), not a direct call.
+> The AI cover scan was removed in v0.17.1 and is not planned. The Add/Edit Book form uses manual entry plus online
+> cover search (Google Books / Open Library). Tasks T097–T106 are retired. A future version would be part of the
+> AI capability reserved in Phase 36.
 
-**Goal**: User takes a photo of a book's front cover; Gemini Flash extracts the title and
-author and fills the form fields automatically.
-
-**Prerequisites**:
-- A free Google AI Studio account and API key (`VITE_GEMINI_API_KEY`)
-- Key added to Vercel environment variables (Project → Settings → Environment Variables)
-- Key added to local `.env.local` for development (`VITE_GEMINI_API_KEY=your-key`)
-- `.env.local` must be in `.gitignore` (already is by default with Vite)
-
-**API**: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={key}`
-
-**Prompt used**:
-```
-Look at this book cover image. Extract the book title and the author name.
-Reply in this exact format:
-Title: <title>
-Author: <author>
-If you cannot find a value, write "Unknown" for that field.
-```
-
-**Response parsing**: Split lines, find `Title:` and `Author:` prefixes, trim whitespace.
-Treat `"Unknown"` as missing (do not overwrite existing field value with "Unknown").
-
-**Independent Test**: Add Book → tap "Scan cover" → take a clear photo of a front cover →
-confirm title and author fill in → save → confirm book appears correctly in library.
-
-### One-time Setup
-
-- [ ] T097 Create a free API key at https://aistudio.google.com → "Get API key"
-- [ ] T098 Add `VITE_GEMINI_API_KEY` to Vercel environment variables
-- [ ] T099 Add `VITE_GEMINI_API_KEY=your-key` to local `.env.local`
-
-### Implementation
-
-- [x] T100 Create `src/hooks/useCoverScan.ts`:
-  - Input: `dataUrl: string` (data URL from camera/file input)
-  - Strips `data:image/...;base64,` prefix before sending to API
-  - Sends multipart request with image + prompt to Gemini Flash endpoint
-  - Returns `{ scan, loading, error, clearError }`; scan returns `ScanResult | null`
-  - Handles quota exceeded (HTTP 429) with a clear message
-  - Handles unreadable image (Gemini returns "Unknown" for both fields)
-
-- [x] T101 Add "Scan cover" Button (DocumentScanner icon) to the cover section in
-  `src/pages/AddEditBookPage/AddEditBookPage.tsx`:
-  - Triggers a hidden `<input type="file" accept="image/*" capture="environment">`
-  - On photo taken: reads as base64 data URL, calls `useCoverScan`
-  - Shows `CircularProgress` inside button while loading
-
-- [x] T102 On successful scan result in `AddEditBookPage`:
-  - If Title/Author field is empty: fill automatically
-  - If field already has a value: show a confirmation Snackbar with Apply / Keep buttons
-  - If Gemini returns "Unknown" for a field: leave that field unchanged
-
-- [x] T103 Error states shown as closeable `Alert` below cover section:
-  - API key missing → "AI scan not configured. Add VITE_GEMINI_API_KEY to enable."
-  - Quota exceeded (HTTP 429) → "Daily scan limit reached. Try again tomorrow."
-  - Network error → "Could not reach AI service. Check your connection."
-  - Unreadable image (both "Unknown") → "Cover not recognized. Try a clearer photo or fill in the fields manually."
-
-- [ ] T104 [P] Verify scan works end-to-end on mobile: take a clear photo → fields fill
-- [ ] T105 [P] Verify blurry/non-book photo shows the "not recognized" error gracefully
-- [ ] T106 [P] Verify that if only one field is "Unknown", only that field is left unchanged
-
-**Checkpoint**: "Scan cover" button visible on Add/Edit form, photo opens camera, Gemini
-fills title and author, existing values are protected with confirmation, all error states
-show clear messages.
+**Goal (historical)**: take a photo of a book cover and fill title and author automatically.
 
 ---
 
-## Phase 15: User Story 11 — AI Reading Summary ⏳ FUTURE (deferred; blocked by Phase 36)
+## Phase 15: User Story 11 — AI Reading Summary ⏳ FUTURE (not scheduled)
 
-> Must be built on the Phase 36 secure proxy (new `summarizeBook` operation). It MUST NOT
-> call Gemini from the client or reintroduce a `VITE_GEMINI_API_KEY`.
+> Depends on the future AI capability (Phase 36). Not planned.
 
-**Goal**: On the book detail page, the user can generate a 2–3 sentence AI summary of
-the book using Gemini Flash, then save it as a note on the book.
+**Goal**: On the book detail page, the user can generate a 2–3 sentence AI summary of the book and save it as a
+note on the book.
 
-**Prerequisites**: Phase 36 complete (secure AI proxy; replaces the old "same API key" setup).
+**Data model change**: Add `notes?: string` to the `Book` entity in `src/types/entities.ts` and a Dexie migration.
 
-**Data model change**: Add `notes?: string` field to the `Book` entity in
-`src/types/entities.ts`. Add a Dexie migration in `src/db/db.ts` (bump schema version).
-
-- [ ] T107 Add `notes?: string` to `Book` interface in `src/types/entities.ts`
-- [ ] T108 Bump Dexie schema version in `src/db/db.ts` (existing books get `notes: undefined`)
-- [ ] T109 Add `generateSummary(title: string, author: string): Promise<string>` utility in
-  `src/utils/gemini.ts` (shares the same fetch logic as `useCoverScan`):
-  - Prompt: `"Write a 2-3 sentence summary of the book «{title}» by {author}. Be factual and concise."`
-  - Returns the raw text response
-- [ ] T110 Add "Generate summary" button to `src/pages/BookDetailPage/BookDetailPage.tsx`:
-  - Only shown when book has title + author
-  - Shows `CircularProgress` while loading
-  - On success: displays summary in an editable `TextField`; user can edit before saving
-  - "Save note" button calls `updateBook(id, { notes: editedSummary })`
-  - Existing note displayed if `book.notes` is set, with option to regenerate
-- [ ] T111 [P] Verify note persists after page refresh and appears on book detail
-
-**Checkpoint**: Book detail shows a "Generate summary" button; tapping it fetches and
-displays an AI summary; user can edit and save it; it persists in the database.
+- [ ] T107 Add `notes?: string` to `Book` in `src/types/entities.ts`
+- [ ] T108 Bump the Dexie schema version in `src/db/db.ts`
+- [ ] T109 Add a `summarizeBook(title, author)` call through the future AI client (Phase 36)
+- [ ] T110 "Generate summary" button on `BookDetailPage` (editable result, "Save note", existing note shown)
+- [ ] T111 [P] Verify the note persists after refresh
 
 ---
 
@@ -1284,8 +1203,7 @@ Every user-visible string in the app:
   "settings.export": "Export Snapshot",
   "settings.import": "Import Snapshot",
   "settings.importGoodreads": "Import from Goodreads",
-  "error.coverSize": "Image must be under 1 MB. Please choose a smaller file.",
-  "error.scanNotConfigured": "AI scan not configured. Add VITE_GEMINI_API_KEY to enable."
+  "error.coverSize": "Image must be under 1 MB. Please choose a smaller file."
 }
 ```
 
@@ -1411,143 +1329,37 @@ Settings has two labeled sections.
 
 ---
 
-## Phase 36: Secure AI Support with Gemini (server-side) ⏳ PLANNED — pending
+## Phase 36: AI Capabilities ⏳ FUTURE — not scheduled
 
-**Goal**: Bring back the AI features removed in v0.17.1 — cover scan (US10), discussion-question
-suggestions (US18), "Catch up" summary (US23), AI milestone prompts (US22) and the AI capsule
-summary (US21) — **without exposing the Gemini key** and with abuse, privacy and prompt-injection
-protections. Requirements: `spec.md` → **FR-046–FR-058**.
+**Status**: No AI provider is integrated or selected. Phase 36 reserves the place for AI features and records
+the constraints they must meet. It is **not being worked on**; nothing in this phase is planned for a release.
 
-**Why a proxy**: any `VITE_*` variable is inlined into the public JS bundle, so a client-side key
-is readable by anyone who opens DevTools and can be used to drain the quota or the bill. The
-browser must never hold the key; it only holds the user's Firebase ID token.
+**Candidate capabilities** (all optional, none committed): cover scan (US10), book summary (US11/Phase 15),
+discussion-question suggestions (US18), "Catch up" summary (US23), milestone prompts (US22), capsule summary (US21).
+Today the app ships the non-AI behavior for each: manual entry, fixed milestone question, capsules without summary
+(see `clubs-spec.md` → AI status).
 
-**Architecture**
+**Binding constraints if/when this is built**: `spec.md` → **FR-046–FR-058** (server-side secret and endpoint,
+authenticated and authorized requests, rate limits and a kill switch, allowlisted operations with server-side
+prompts, input validation, prompt-injection and output hardening, CORS allowlist, minimal logging, user consent for
+third-party processing, graceful degradation, CI guard against client-side secrets).
 
-```
-Browser (signed-in user)                 Vercel function  api/ai.ts                     Gemini API
- aiClient.callAi(op, params) ──Bearer ID token──▶  1. CORS allowlist + body-size cap
-                                                   2. verify Firebase ID token        (FR-047)
-                                                   3. validate op + params (allowlist) (FR-050/051)
-                                                   4. authorize via Firestore Admin    (FR-048)
-                                                   5. rate limit / quota / kill switch (FR-049)
-                                                   6. build prompt from server template (FR-050/052)
-                                                   7. call Gemini  (x-goog-api-key header) ───────▶
-                                                   8. sanitize output, minimal logging (FR-053/055)
- ◀──────────── { text | items } or typed error ───┘
-```
-
-**Operation policy** (server-enforced; the client only names the operation):
-
-| Operation | Who may call it | Extra conditions | Inputs the client sends |
-|---|---|---|---|
-| `scanCover` | any signed-in user | image `jpeg/png/webp`, ≤ 1 MB | image only |
-| `discussionQuestions` | club **moderator** | club ACTIVE | `clubId` (title/author read server-side) |
-| `milestonePrompt` | club **member** | milestone ∈ {25, 50, 75}, club ACTIVE | `clubId`, `milestone` |
-| `catchUp` | club **member** | club ACTIVE; chapters ≤ 10 chars each; result never stored | `clubId`, `from`, `to` |
-| `capsuleSummary` | club **moderator** | club CLOSED; once per club (idempotent) | `clubId` only — server reads stats and top posts itself |
-| `summarizeBook` (Phase 15) | any signed-in user | title/author length limits | `title`, `author` |
-
-**Environment variables (server-only — never `VITE_`-prefixed)**: `GEMINI_API_KEY`,
-`GEMINI_MODEL`, `AI_ENABLED`, `FIREBASE_SERVICE_ACCOUNT` (or equivalent), optional rate-limit
-tunables. Mark them *Sensitive* in Vercel and use separate keys for Production and Preview.
-
-### A. Key and infrastructure (do first)
-
-- [ ] T270 [P1] Create a **new** Gemini key and harden it (manual, Google Cloud / AI Studio) — no file change
-  - Restrict the key to the Generative Language API; set quota limits and a billing alert/budget
-  - Store as `GEMINI_API_KEY` in Vercel (Sensitive, **no `VITE_` prefix**), separate keys for
-    Production and Preview; document the rotation procedure
-  - Confirm the key used before v0.17.1 is revoked and `VITE_GEMINI_API_KEY` is deleted from Vercel
-- [ ] T271 [P1] Create the serverless endpoint skeleton — `api/ai.ts`
-  - POST only; JSON body `{ op, params }`; request-body size cap; timeout with `AbortController`
-  - CORS allowlist (production origin + project preview domains; no `*`)
-  - Gemini called with the key in the `x-goog-api-key` header (never in the URL); model taken
-    from `GEMINI_MODEL` — **verify the model is currently available before pinning it**
-    (Gemini model versions are retired over time)
-- [ ] T272 [P1] Authenticate requests — `api/_lib/auth.ts`
-  - Verify the Firebase ID token from `Authorization: Bearer …` (Firebase Admin `verifyIdToken`
-    or JWT verification against Google's public keys); return 401 on failure
-  - Service-account credentials come from env, never from the repo
-- [ ] T273 [P1] Authorize operations — `api/_lib/authz.ts`
-  - Helpers reading Firestore via Admin: `isClubMember`, `isClubModerator`, `getClub` (status,
-    title, author); implement the **Operation policy** table above as a single policy map
-  - Return 403 when the caller lacks the role, 409/400 when the club status doesn't allow it
-- [ ] T274 [P1] Rate limiting, quotas and kill switch — `api/_lib/limits.ts`
-  - Per-uid, per-operation daily counters (transactional, e.g. Firestore `aiUsage/{uid}_{yyyymmdd}`
-    via Admin SDK, or Vercel KV/Upstash) with tunable limits; global daily cap
-  - Respond 429 with `Retry-After`; `AI_ENABLED=false` returns a typed "AI disabled" error
-  - Idempotency for `capsuleSummary` (one generation per club)
-- [ ] T275 [P1] Input validation — `api/_lib/validate.ts`
-  - Allowlisted operations with strict schemas: field lengths, integer ranges, reject unknown
-    fields; image mime type, size and base64 well-formedness
-- [ ] T276 [P1] Prompt templates and output sanitizer — `api/_lib/prompts.ts`, `api/_lib/sanitize.ts`
-  - Move the prompts from `clubs-spec.md` / `clubs-data-model.md` here as fixed templates
-  - **Prompt-injection hardening**: club posts are passed as clearly delimited *data*; the model
-    is told to ignore instructions inside it; cap the number/size of posts included
-  - Sanitize output: trim, length cap, strip markdown/HTML/links, parse list outputs defensively
-- [ ] T277 [P1] Error model and logging policy — `api/_lib/errors.ts`
-  - Typed errors: `UNAUTHENTICATED`, `FORBIDDEN`, `INVALID_INPUT`, `RATE_LIMITED`, `AI_DISABLED`,
-    `UPSTREAM_ERROR`; never forward upstream bodies, keys or stack traces to the client
-  - Log only operation, hashed uid, status and latency — no prompts, images, tokens or keys
-
-### B. Client
-
-- [ ] T278 [P1] Create the AI client — `src/lib/aiClient.ts`
-  - `callAi(op, params)` attaches `Authorization: Bearer <Firebase ID token>`; typed errors;
-    request timeout; `isAiAvailable` (signed in, Firebase configured, not disabled)
-  - The only module allowed to talk to `/api/ai`; no Gemini URL or key anywhere in `src/`
-- [ ] T279 [P2] Restore AI cover scan (US10) — `src/hooks/useCoverScan.ts`, `AddEditBookPage.tsx`
-  - Reuse the behavior of T100–T103 via `callAi('scanCover')`; downscale the image client-side;
-    show a consent notice that the photo is sent to a third-party AI service (FR-056)
-- [ ] T280 [P2] Restore AI discussion-question suggestions (US18) — `DiscussionsTab.tsx`
-  - Moderator only; `callAi('discussionQuestions', { clubId })`; manual topic creation unaffected
-- [ ] T281 [P2] Restore "Catch up" (US23) — `FeedTab.tsx`, `CatchUpDialog.tsx`
-  - Member only, club ACTIVE; result kept in local component state only (FR-C19)
-- [ ] T282 [P2] Restore AI milestone prompts (US22) — `useMilestonePrompt.ts`
-  - Use `callAi('milestonePrompt')`; keep the fixed translated question from v0.17.1 as the fallback
-- [ ] T283 [P2] Restore the AI capsule summary (US21) — `capsuleRepository.ts`, `CapsulePage.tsx`
-  - Closure flow calls `callAi('capsuleSummary', { clubId })`; the server builds the prompt from
-    its own reads (FR-052); on any failure keep the v0.17.1 behavior (capsule without summary)
-- [ ] T284 [P2] i18n for restored UI and AI errors — `src/locales/en.json`, `src/locales/es.json`
-  - Keys for the restored controls, the cover-photo consent notice, and each typed error
-    (rate limited, disabled, unavailable); keep en/es in parity
-
-### C. Hardening and verification
-
-- [ ] T285 [P1] Client-secret guard — `scripts/check-no-client-secrets.mjs` (+ CI step)
-  - Fail the build if any `VITE_*GEMINI*` reference exists in `src/`/env examples or if `dist/`
-    contains a Google API-key pattern (`AIza…`) (FR-058); enable GitHub secret scanning and
-    push protection (manual)
-- [ ] T286 [P1] Automated tests — `tests/api/*.test.ts` (Vitest; Gemini mocked)
-  - 401 without/with invalid token; 403 for non-member and non-moderator; 429 over quota;
-    400/413 for oversize or wrong-type image; rejected unknown fields; `AI_ENABLED=false`
-  - Sanitizer and validators unit tests; a prompt-injection fixture for the capsule summary
-- [ ] T287 [P2] Lock down usage data and version the rules — `firestore.rules`, `firestore.indexes.json`
-  - `aiUsage/*` readable/writable by the Admin SDK only (deny all client access)
-  - Add the Firestore rules described in `clubs-data-model.md` to the repo (today they are
-    documented but no rules file is versioned)
-- [ ] T288 [P2] Documentation — `README.md`, `src/vite-env.d.ts`, `clubs-spec.md`
-  - Document the server-only variables; confirm `vite-env.d.ts` declares no Gemini variable;
-    flip the AI status notes in `spec.md`/`clubs-spec.md` from "removed" to "restored"
-- [ ] T289 [P2] Manual verification and release
-  - On a Vercel preview: confirm the key is absent from the bundle and network calls; try
-    cross-user and non-member requests; exceed a quota; disable with `AI_ENABLED`
-  - Bump `package.json` to the next minor version (new feature; the app was at `0.19.0` after the Bible module,
-    so this release is `0.20.0` unless other releases ship first)
-
-### Dependencies and order
+**Reference design (provider-neutral)**
 
 ```
-T270 (key + hardening) ──▶ T271 (endpoint) ──┬─▶ T272 auth ──▶ T273 authz ─┐
-                                              ├─▶ T275 validate ───────────┼─▶ T276 prompts ─▶ T277 errors
-                                              └─▶ T274 limits ─────────────┘
-T277 ──▶ T278 aiClient ──▶ T279 / T280 / T281 / T282 / T283 ──▶ T284 i18n
-T285 (secret guard) can start right after T271 and must be green before T289
-T286 (tests) grows with T272–T277; T287–T288 after the first operation works; T289 last
+Browser (signed-in user)         Serverless function  api/ai.ts                         AI provider
+ aiClient.callAi(op, params) ──Bearer ID token──▶ CORS + size cap → verify token → validate op/params →
+                                                 authorize via Firestore (Admin) → rate limit / quota / kill switch →
+                                                 build prompt from server template → call provider (key server-side) ──▶
+ ◀────────────── { text | items } or typed error ── sanitize output, minimal logging
 ```
 
-**Checkpoint (definition of done)**: all five AI features work again for signed-in users; the
-production bundle contains no Gemini key; an unauthenticated, non-member or over-quota request
-is rejected by the server; turning `AI_ENABLED` off hides AI controls and the rest of the app
-keeps working; T285 and T286 are green in CI.
+**Backlog outline (reserved IDs T270–T289, unscheduled)**
+- Key and infrastructure: provider selection and key hardening (quota, budget alert, separate Production/Preview keys,
+  never `VITE_`-prefixed); endpoint skeleton; Firebase ID-token verification; per-operation authorization;
+  rate limits/quota/kill switch; input validation; prompt templates + output sanitizer; typed errors and logging policy.
+- Client: `src/lib/aiClient.ts` as the only module that talks to the endpoint; restore each feature behind it with a
+  consent notice and fallbacks (T279–T284).
+- Hardening: CI guard against client-side keys (FR-058), API tests with the provider mocked, versioned Firestore rules,
+  documentation, manual verification on a preview deployment.
+- Before building: choose the provider, review its data-use terms, and re-check model availability (models are retired over time).

@@ -33,7 +33,7 @@ This specification covers the following capabilities:
   Hot take, Question, and Vocabulary (Word). Posts support optional chapter tagging.
   Moderators can pin up to 2 posts.
 - **Gamification**: four badges per club awarded automatically based on reading behavior.
-- **Memory capsule**: when the moderator closes a club, Gemini generates a summary of the
+- **Memory capsule**: when the moderator closes a club, AI generates a summary of the
   group's shared experience, stored forever as a consultable artefact.
 
 ### Out of Scope for MVP
@@ -45,22 +45,22 @@ This specification covers the following capabilities:
 - Public or discoverable clubs (invite-code access only)
 - Club membership cap enforcement (soft limit: moderator controls invite sharing)
 
-### AI Features — Status (v0.17.1)
+### AI Features — Status (future, not scheduled)
 
-All Gemini-powered club features were **removed in v0.17.1** because the first implementation
-called the API from the browser and exposed the key in the public bundle. They are planned to
-return behind a secure server-side endpoint — see `tasks.md` **Phase 36** and the AI Security
-Requirements **FR-046–FR-058** in `spec.md`.
+The app currently has **no AI features**. Earlier AI-powered club features were removed in v0.17.1
+(the first implementation called a provider from the browser and exposed its key in the public
+bundle). If AI returns, it must go through a server-side endpoint — see `tasks.md` **Phase 36**
+(reserved) and the AI Security Requirements **FR-046–FR-058** in `spec.md`.
 
-| Feature | Story | Status in v0.17.1 | Planned task |
+| Feature | Story | Behavior today | Future (unscheduled) |
 |---|---|---|---|
-| AI discussion questions | US18 | Removed (manual topics only) | T280 |
-| AI capsule summary | US21 | Removed (new capsules have no summary; existing ones still show theirs) | T283 |
-| AI milestone questions | US22 | Replaced by one fixed, translated question | T282 |
-| Private "Catch up" summary | US23 | Removed | T281 |
+| AI discussion questions | US18 | Manual topics only | optional |
+| AI capsule summary | US21 | New capsules have no summary; existing ones still show theirs | optional |
+| AI milestone questions | US22 | One fixed, translated question | optional |
+| Private "Catch up" summary | US23 | Not available | optional |
 
-The acceptance scenarios below describe the intended behavior once Phase 36 ships; the
-"Gemini unavailable" fallbacks in them are the behavior that applies in the meantime.
+The acceptance scenarios below describe the intended behavior **if** AI support is added; the
+"AI unavailable" fallbacks in them are the behavior that applies today.
 
 ### Architecture Summary
 
@@ -234,9 +234,9 @@ account → confirm reply visible without refreshing.
 ### User Story 18 — AI-Generated Discussion Questions (Priority: P2)
 
 A moderator wants the app to suggest thoughtful discussion questions about the current book,
-powered by Gemini, so they do not have to come up with every topic from scratch.
+powered by AI, so they do not have to come up with every topic from scratch.
 
-**Why this priority**: Generating good discussion questions requires effort. Gemini
+**Why this priority**: Generating good discussion questions requires effort. AI
 assistance reduces friction for moderators and leads to richer conversations. Depends on
 US17 (discussions) being in place first.
 
@@ -247,20 +247,20 @@ one → confirm it pre-fills the New Topic form → submit → confirm topic cre
 **Acceptance Scenarios**:
 
 1. **Given** the moderator is on the Discussions tab, **When** they tap "Suggest questions
-   with AI", **Then** a request is sent to Gemini Flash with the club's book title and author.
+   with AI", **Then** a request is sent to the AI service with the club's book title and author.
 2. **Given** the request succeeds, **When** the response is parsed, **Then** 3–5 discussion
    questions are displayed as selectable chips or cards below the button.
 3. **Given** a question is displayed, **When** the moderator taps it, **Then** the New Topic
    form opens with the question pre-filled as the topic title.
 4. **Given** the moderator submits the pre-filled form, **When** the topic is created,
    **Then** it appears in the discussion list exactly as if they had typed it manually.
-5. **Given** the Gemini API key is missing or the quota is exceeded, **When** the moderator
+5. **Given** the AI service is unavailable or the quota is exceeded, **When** the moderator
    taps the suggestion button, **Then** a clear error message is shown ("AI suggestions
    unavailable — enter a topic manually") with no disruption to manual topic creation.
-6. **Given** Gemini returns questions, **When** the moderator has already created 5+ topics,
+6. **Given** the AI service returns questions, **When** the moderator has already created 5+ topics,
    **Then** the suggestions are still shown; there is no cap on how many topics a club may have.
 
-**Prompt** (sent to Gemini Flash):
+**Prompt** (sent to the AI service):
 ```
 The following reading club is reading «{bookTitle}» by {bookAuthor}.
 Generate 5 open-ended discussion questions that would spark thoughtful conversation
@@ -371,7 +371,7 @@ accumulate indefinitely and there is no lifecycle. This is P1 because it complet
 club lifecycle that US14 opens.
 
 **Independent Test**: As moderator → club home → "Close Club" → confirm a dialog warns that
-the club cannot be reopened → confirm → confirm a loading state while Gemini generates the
+the club cannot be reopened → confirm → confirm a loading state while AI generates the
 capsule → confirm the club status changes to "Closed" → confirm a capsule summary is
 displayed → sign out and sign back in → navigate to the closed club → confirm the capsule
 is still visible.
@@ -383,9 +383,9 @@ is still visible.
    and discussions will be locked. A memory capsule will be generated."
 2. **Given** the moderator confirms closure, **When** the action is processed, **Then**:
    - The club `status` is set to `CLOSED` in Firestore.
-   - A Gemini request is sent to generate a summary of the club's experience.
+   - An AI service request is sent to generate a summary of the club's experience.
    - A loading indicator is shown while the capsule is being generated.
-3. **Given** Gemini returns the summary, **When** the capsule is saved, **Then** a
+3. **Given** the AI service returns the summary, **When** the capsule is saved, **Then** a
    `ClubCapsule` document is written to Firestore containing: the generated summary text,
    the book title and author, total posts count, total reactions count, member count, each
    member's final progress and badge set, and the closure timestamp.
@@ -395,14 +395,14 @@ is still visible.
 5. **Given** the club is closed, **When** any member (current or future, by code) navigates
    to the club, **Then** they see the read-only capsule view. Feed and discussions are
    visible but locked — no new posts, replies, or reactions.
-6. **Given** Gemini is unavailable when closure is triggered, **When** the API call fails,
+6. **Given** the AI service is unavailable when closure is triggered, **When** the API call fails,
    **Then** the club is still closed successfully, a partial capsule is saved with all
    structured data (stats, members, badges), and the summary field contains a fallback
    message: "Summary could not be generated. The club memories are preserved above."
 7. **Given** the capsule exists, **When** it is displayed, **Then** it is rendered without
    an expiry — the capsule is permanent and never deleted.
 
-**Gemini Prompt** (sent at closure):
+**Reference prompt** (sent at closure):
 ```
 A reading club called «{clubName}» just finished reading «{bookTitle}» by {bookAuthor}.
 Here is a summary of what happened:
@@ -421,7 +421,7 @@ celebratory, literary. Language: {language}.
 
 ### User Story 22 — Milestone Check-In Prompts (Priority: P2)
 
-When a member crosses a reading milestone (25%, 50%, or 75%), the app offers a Gemini-generated
+When a member crosses a reading milestone (25%, 50%, or 75%), the app offers an AI-generated
 reflection question they can optionally share with the club as a Hot take post.
 
 **Why this priority**: Real-world book clubs often use structured check-ins ("halfway through —
@@ -430,7 +430,7 @@ without requiring the moderator to do it manually. It builds on the existing pro
 flow (US19) and hot take post type (US16).
 
 **Independent Test**: Set progress to 25% on a club with a book assigned → confirm a prompt
-dialog appears with a Gemini-generated reflection question → tap "Share as Hot take" → confirm
+dialog appears with an AI-generated reflection question → tap "Share as Hot take" → confirm
 a HOT_TAKE post appears in the feed with the question pre-filled → set progress directly to
 76% (skipping 50%) → confirm a second milestone prompt fires for 50% and another for 75%
 (each milestone fires once per member per club).
@@ -439,7 +439,7 @@ a HOT_TAKE post appears in the feed with the question pre-filled → set progres
 
 1. **Given** a member updates their progress and the new value crosses the 25%, 50%, or 75%
    threshold for the first time in this club, **When** the progress write succeeds, **Then**
-   a bottom sheet or dialog appears with a Gemini-generated reflection question (e.g. "You're
+   a bottom sheet or dialog appears with an AI-generated reflection question (e.g. "You're
    halfway through — what's your biggest surprise so far?").
 2. **Given** the milestone dialog is shown, **When** the member taps "Share as Hot take",
    **Then** the question is pre-filled into the ComposePostDialog with type `HOT_TAKE`; the
@@ -449,11 +449,11 @@ a HOT_TAKE post appears in the feed with the question pre-filled → set progres
 4. **Given** a milestone has already been triggered for a specific threshold (e.g. 50%),
    **When** the member later sets progress below and then above that threshold again, **Then**
    the milestone dialog does NOT re-fire — each milestone fires at most once per member per club.
-5. **Given** Gemini is unavailable when a milestone is crossed, **When** the dialog would
+5. **Given** the AI service is unavailable when a milestone is crossed, **When** the dialog would
    normally appear, **Then** it appears with a generic fallback question ("What are you
    thinking at this point in the book?") — the milestone is still acknowledged.
 
-**Gemini Prompt** (sent at each milestone crossing):
+**Reference prompt** (sent at each milestone crossing):
 ```
 A member of a reading club is reading «{bookTitle}» by {bookAuthor}.
 They have just reached {milestone}% of the book.
@@ -478,7 +478,7 @@ members disengage from book clubs. A private, on-demand summary lowers the barri
 participation. It requires no new Firestore collections — the result is ephemeral and local.
 
 **Independent Test**: Open a club where your progress is under 80% → tap "Catch up" in the
-feed tab → enter chapter range "1" to "5" → confirm Gemini returns a brief summary → confirm
+feed tab → enter chapter range "1" to "5" → confirm the AI service returns a brief summary → confirm
 the summary is shown only to you and is not stored in the feed or Firestore → close the
 dialog → confirm no trace of the request appears in the club feed.
 
@@ -488,20 +488,20 @@ dialog → confirm no trace of the request appears in the club feed.
    a "Catch up" button (📖 icon, subtle secondary style) is visible near the top of the feed.
 2. **Given** the member taps "Catch up", **When** the dialog opens, **Then** they can enter
    a chapter range: "From chapter" and "To chapter" (free text or numbers; max 10 chars each).
-3. **Given** the chapter range is entered, **When** the member submits, **Then** a Gemini
+3. **Given** the chapter range is entered, **When** the member submits, **Then** an AI service
    request is sent; a loading indicator is shown while the response is being generated.
-4. **Given** Gemini returns the summary, **When** it is displayed, **Then** it appears as a
+4. **Given** the AI service returns the summary, **When** it is displayed, **Then** it appears as a
    plain prose paragraph inside the dialog. The summary is never written to Firestore —
    it exists only in local component state for the duration of the dialog session.
 5. **Given** the summary is displayed, **When** the member closes the dialog, **Then** the
    summary is discarded; it cannot be retrieved again without making a new request.
-6. **Given** Gemini is unavailable, **When** the member submits the chapter range, **Then**
+6. **Given** the AI service is unavailable, **When** the member submits the chapter range, **Then**
    an error message is shown: "Summary unavailable. Try again later." — no fallback content
    is fabricated.
 7. **Given** the club status is `CLOSED`, **When** any member views the club, **Then** the
    "Catch up" button is hidden — the club is no longer active.
 
-**Gemini Prompt** (sent on demand; result not persisted):
+**Reference prompt** (sent on demand; result not persisted):
 ```
 Summarize the main events of chapters {startChapter} through {endChapter} of
 «{bookTitle}» by {bookAuthor}. Keep the summary under 150 words. Focus on key plot
@@ -533,14 +533,14 @@ points and character developments. Write in plain prose with no disclaimers.
 - **FR-C09**: Members MUST be able to reply to discussion topics; replies MUST propagate in
   real time.
 - **FR-C10**: Moderators MUST be able to request AI-generated discussion questions from
-  Gemini Flash, based on the club's book.
+  the AI service, based on the club's book.
 - **FR-C11**: Each member's reading progress (0–100%) MUST be stored in Firestore and
   visible to all other club members in real time.
 - **FR-C11b**: Each member MAY set a pace status (`ON_TRACK`, `BEHIND`, or `FINISHED`),
   stored in their member document and visible to all club members. This field is optional.
 - **FR-C12**: Badge awards MUST be evaluated and written to Firestore automatically when
   the triggering conditions are met (see badge award logic in clubs-data-model.md).
-- **FR-C13**: Moderators MUST be able to close a club, triggering a Gemini-powered capsule
+- **FR-C13**: Moderators MUST be able to close a club, triggering an AI-powered capsule
   generation and locking the club to read-only.
 - **FR-C14**: The memory capsule MUST be stored permanently in Firestore and viewable by
   all members after closure.
@@ -549,14 +549,14 @@ points and character developments. Write in plain prose with no disclaimers.
 - **FR-C16**: The moderator of an ACTIVE club MUST be able to pin up to 2 posts; pinned
   posts MUST appear above the regular feed in a distinct "Pinned" section.
 - **FR-C17**: When a member's reading progress crosses the 25%, 50%, or 75% threshold for
-  the first time in a given club, the app MUST show a Gemini-generated reflection question
+  the first time in a given club, the app MUST show an AI-generated reflection question
   which the member may optionally share as a Hot take post.
 - **FR-C18**: Each milestone (25%, 50%, 75%) MUST fire at most once per member per club;
   the triggered milestones are recorded in `ClubMember.milestonesReached`.
 - **FR-C19**: Members with progress < 80% MUST have access to a private "Catch up" AI
-  summary feature that sends a chapter range to Gemini and displays the response locally
+  summary feature that sends a chapter range to the AI service and displays the response locally
   without storing it in Firestore.
-- **FR-C20**: The `geminiClubs.ts` module MUST expose a `getMilestonePrompt` function and
+- **FR-C20**: The the (removed) client AI module module MUST expose a `getMilestonePrompt` function and
   a `getCatchUpSummary` function using the prompts defined in `clubs-data-model.md`.
 
 ### Non-Functional Requirements
@@ -589,7 +589,7 @@ points and character developments. Write in plain prose with no disclaimers.
   membership is prevented by using `uid` as the member document ID (idempotent write).
 - What happens when a member is removed from a club (future feature)? The `CLOSED` club
   status prevents new activity but membership removal is out of scope for MVP.
-- What happens when the Gemini call at closure times out? The club is still closed with
+- What happens when the AI call at closure times out? The club is still closed with
   structured data preserved; the summary falls back to a placeholder string.
 - What happens when a post is deleted that has reactions? Deleting the post document also
   removes its subcollection (reactions). Firestore does not cascade deletes automatically —
