@@ -3,10 +3,10 @@ import { createTheme } from '@mui/material';
 export const appTheme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: '#E07940' },           // warm terracotta-orange
+    primary: { main: '#B5501A' },           // burnt orange; 5.1:1 with white (the old #E07940 was 3.0:1)
     secondary: { main: '#F4A261' },          // soft peach
     background: { default: '#FFF8F2', paper: '#FFFFFF' },
-    text: { primary: '#2D1600', secondary: '#7B5E3E' },
+    text: { primary: '#2D1600', secondary: '#6B4F32' },
     success: { main: '#6A994E' },
     error: { main: '#C1440E' },
   },
