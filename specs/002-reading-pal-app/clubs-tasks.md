@@ -3,22 +3,22 @@
 **Input**: `specs/002-reading-pal-app/clubs-spec.md` + `clubs-data-model.md`
 
 **Prerequisites**: tasks.md Phases 1–26 complete ✅ | Firebase Auth + Firestore configured ✅
-| `src/lib/firebase.ts` exists ✅ | ~~`VITE_GEMINI_API_KEY` configured~~ ⛔ removed in v0.17.1 (AI returns via the secure proxy, `tasks.md` Phase 36)
+| `src/lib/firebase.ts` exists ✅ | AI configuration ⛔ not applicable (AI features removed in v0.17.1; future work reserved in `tasks.md` Phase 36)
 
 **Tests**: Not requested — test tasks excluded.
 
-> **Status note (v0.17.1) — Gemini removed.** The client-side Gemini integration was removed
-> because `VITE_GEMINI_API_KEY` ended up in the public bundle. These tasks describe code that no
-> longer exists as written and are **superseded by `tasks.md` Phase 36** (server-side proxy):
+> **Status note (v0.17.1) — AI features removed.** The client-side AI integration was removed because
+> its key ended up in the public bundle. The AI-related tasks below describe code that **no longer
+> exists as written** and are retired; any future AI work is reserved in `tasks.md` Phase 36 (not scheduled):
 >
-> | Task here | What changed | Replaced by |
-> |---|---|---|
-> | T208 `src/utils/geminiClubs.ts` | File deleted | T271–T277 (server) + T278 (`aiClient`) |
-> | T231 AI suggestion chips (Discussions) | Removed | T280 |
-> | T243 step 7 (Gemini capsule summary) | Capsule saved without summary | T283 |
-> | T244 summary section in `CapsulePage` | Shown only when a summary exists | T283 |
-> | T255 AI milestone question | Fixed translated question | T282 |
-> | T256–T257 "Catch up" dialog + button | Removed | T281 |
+> | Task here | What changed |
+> |---|---|
+> | T208 AI helper module | File deleted |
+> | T231 AI suggestion chips (Discussions) | Removed |
+> | T243 step 7 (capsule summary) | Capsule saved without summary |
+> | T244 summary section in `CapsulePage` | Shown only when a summary exists |
+> | T255 AI milestone question | Fixed translated question |
+> | T256–T257 "Catch up" dialog + button | Removed |
 >
 > Everything else in this file is unchanged.
 
@@ -144,24 +144,24 @@ correctly for a test club document.
   - **`getCapsule(clubId: string): Promise<ClubCapsule | null>`**
     - Fetch `capsules/{clubId}`; return null if not found
 
-- [ ] T208 [P1] Create Gemini discussion question generator — `src/utils/geminiClubs.ts`
+- [ ] T208 [P1] Create the AI helper module (discussion questions, capsule, milestone, catch-up) (file deleted in v0.17.1)
   - **`suggestDiscussionQuestions(bookTitle: string, bookAuthor: string): Promise<string[]>`**
-    - POST to Gemini Flash endpoint with the prompt from `clubs-spec.md` (US18)
+    - POST to the AI service endpoint with the prompt from `clubs-spec.md` (US18)
     - Parse the numbered list from the response; return `string[]` of 3–5 questions
-    - Throws a typed `GeminiError` on API failure or missing key; callers catch and show
+    - Throws a typed AI error on API failure or missing key; callers catch and show
       the error message without crashing
   - **`generateCapsuleSummary(params: { clubName: string; bookTitle: string; bookAuthor: string; memberCount: number; totalPosts: number; totalReactions: number; topPostsSample: string; language: string }): Promise<string>`**
-    - POST to Gemini Flash with the capsule prompt from `clubs-spec.md` (US21)
+    - POST to the AI service with the capsule prompt from `clubs-spec.md` (US21)
     - Returns the raw generated text (3–4 sentences)
     - On failure: throws a typed error; the caller falls back to the placeholder string
   - **`getMilestonePrompt(bookTitle: string, bookAuthor: string, milestone: 25 | 50 | 75): Promise<string>`**
-    - POST to Gemini Flash with the milestone prompt from `clubs-data-model.md` (US22)
+    - POST to the AI service with the milestone prompt from `clubs-data-model.md` (US22)
     - Returns a single reflection question string (≤ 20 words)
     - On failure: returns the fallback string `"What are you thinking at this point in the book?"`
   - **`getCatchUpSummary(bookTitle: string, bookAuthor: string, startChapter: string, endChapter: string): Promise<string>`**
-    - POST to Gemini Flash with the catch-up prompt from `clubs-data-model.md` (US23)
+    - POST to the AI service with the catch-up prompt from `clubs-data-model.md` (US23)
     - Returns a prose summary paragraph (≤ 150 words)
-    - On failure: throws a typed `GeminiError`; caller shows an error message
+    - On failure: throws a typed AI error; caller shows an error message
 
 - [ ] T209 [P1] Create real-time React hooks for club data — `src/hooks/useClub.ts`
   - **`useClub(clubId: string)`** — `onSnapshot` on `clubs/{clubId}`; returns `{ club: Club | null, loading: boolean }`
@@ -329,7 +329,7 @@ without refresh.
     - Used during capsule generation (T244) to populate `totalReactions`
   - **`getTopPostsSample(clubId: string, n?: number): Promise<string>`**
     - Fetch the `n` (default 5) highest-reacted posts; concatenate their text into a
-      single newline-separated string for the Gemini prompt
+      single newline-separated string for the AI prompt
     - Rank by total reactions: `sum(Object.values(reactionCounts))`
 
 - [ ] T223 [P1] Add i18n keys for feed UI — `src/locales/en.json` + `src/locales/es.json`
@@ -373,7 +373,7 @@ All changes are additive — no existing Phase 31 task is removed.
 
 **Checkpoint**: All five post types render correctly in the feed with appropriate chips.
 A pinned post appears above the feed after moderator pins it. Crossing a progress milestone
-shows a Gemini reflection prompt. "Catch up" dialog returns a summary without writing to
+shows an AI reflection prompt. "Catch up" dialog returns a summary without writing to
 Firestore.
 
 - [ ] T249 [P1] Extend `PostType` union, `ClubPost` fields, and `ClubMember` milestone tracking — `src/types/clubs.ts`
@@ -439,13 +439,13 @@ Firestore.
   - Create `useMilestonePrompt(bookTitle: string, bookAuthor: string)`:
     - Exposes `checkMilestone(oldProgress: number, newProgress: number, milestonesReached: number[]): Promise<{ milestone: number; question: string } | null>`
     - Determines if the new progress crosses an untriggered milestone (25, 50, 75)
-    - If so: calls `getMilestonePrompt()` from `geminiClubs.ts`; returns `{ milestone, question }`
+    - If so: calls `getMilestonePrompt()` from the (removed) client AI module; returns `{ milestone, question }`
     - If not (or all crossed milestones already in `milestonesReached`): returns `null`
   - In `MembersTab`, after a successful progress write:
     1. Call `checkMilestone(oldProgress, newProgress, member.milestonesReached)`
     2. If non-null: open a MUI `Dialog` (or `BottomSheet`-style sheet) showing:
        - "🎉 You've reached {milestone}%" headline
-       - The Gemini-generated question in a card
+       - The AI-generated question in a card
        - Two actions: "Share as Hot take" (opens `ComposePostDialog` pre-filled with the
          question) and "Dismiss"
     3. On "Share as Hot take": close the milestone dialog and open `ComposePostDialog` with
@@ -457,7 +457,7 @@ Firestore.
 - [ ] T256 [P2] Create "Catch up" AI summary dialog — `src/components/clubs/CatchUpDialog.tsx`
   - Props: `bookTitle: string`, `bookAuthor: string`, `open: boolean`, `onClose: () => void`
   - Form: "From chapter" text input + "To chapter" text input (both required, max 10 chars each)
-  - Submit button calls `getCatchUpSummary()` from `geminiClubs.ts`; shows `CircularProgress`
+  - Submit button calls `getCatchUpSummary()` from the (removed) client AI module; shows `CircularProgress`
     while loading
   - On success: show the summary text in a scrollable `Typography` block inside the dialog
   - On error: show MUI `Alert` with message "Summary unavailable. Try again later."
@@ -505,7 +505,7 @@ Firestore.
 ## Phase 32: Discussions and AI-Generated Questions
 
 **Purpose**: Structured discussion threads (moderator-created topics, member replies)
-and the Gemini-powered question suggestion feature.
+and the AI-powered question suggestion feature.
 
 **Prerequisite gate**: Phase 31 complete (FeedTab exists as reference pattern).
 
@@ -521,7 +521,7 @@ into the topic form.
   - Tapping a topic navigates to `/clubs/:clubId/topics/:topicId` (see T229)
   - "New Topic" button (moderator only, ACTIVE club): opens `NewTopicDialog` (T228)
   - "Suggest questions with AI" button (moderator only, ACTIVE club): calls
-    `suggestDiscussionQuestions()` from `geminiClubs.ts`; shows loading state; renders
+    `suggestDiscussionQuestions()` from the (removed) client AI module; shows loading state; renders
     results as chips below the button (see T231)
   - Empty state: "The moderator hasn't started any discussions yet"
   - Read-only mode when club is `CLOSED`: list visible, compose buttons hidden
@@ -531,7 +531,7 @@ into the topic form.
   - `initialTitle` is pre-filled when triggered from an AI suggestion chip
   - Fields: Title (required, max 200 chars), Description (optional, max 500 chars)
   - Checkbox: "Mark as AI-generated" (auto-checked when `initialTitle` is provided via
-    Gemini; hidden from the user; sets `isAiGenerated: true` on the document)
+    the AI service; hidden from the user; sets `isAiGenerated: true` on the document)
   - Submit: calls `addTopic()` from `discussionRepository`; closes on success
 
 - [ ] T229 [P2] Create Topic Detail screen — `src/pages/TopicDetailPage/TopicDetailPage.tsx`
@@ -560,7 +560,7 @@ into the topic form.
   - On success: render 3–5 `Chip` components below the button with question text
     (truncated to 60 chars + "…" with full text in `title` attribute)
   - On chip click: open `NewTopicDialog` with `initialTitle` set to the question text
-  - On Gemini error: show MUI `Alert` with message from the caught error
+  - On the AI service error: show MUI `Alert` with message from the caught error
   - Suggestions dismissed when the user taps away or creates a topic
 
 - [ ] T232 [P2] Add i18n keys for discussions UI — `src/locales/en.json` + `src/locales/es.json`
@@ -661,7 +661,7 @@ on the Members tab in real time when a member changes their percentage.
 
 ## Phase 34: Club Closure and Memory Capsule
 
-**Purpose**: The full lifecycle close — moderator closes the club, Gemini generates a
+**Purpose**: The full lifecycle close — moderator closes the club, AI generates a
 narrative summary, the capsule is stored permanently in Firestore, and any member can
 view it forever.
 
@@ -669,7 +669,7 @@ view it forever.
 must be accurate before capsule generation).
 
 **Checkpoint**: After moderator closes a club: club becomes read-only, capsule is stored in
-`capsules/{clubId}`, the capsule view renders with the Gemini summary and member snapshots.
+`capsules/{clubId}`, the capsule view renders with the AI summary and member snapshots.
 Sign out and sign back in — capsule is still accessible.
 
 - [ ] T242 [P1] Create CloseClubDialog — `src/components/clubs/CloseClubDialog.tsx`
@@ -687,9 +687,9 @@ Sign out and sign back in — capsule is still accessible.
     2. Fetch all members via `getDocs(collection(clubs/{clubId}/members))`
     3. Collect `memberSnapshots` from the current member documents
     4. Call `getTotalPostCount(clubId)` and `getTotalReactionCount(clubId)` from `clubAggregations.ts`
-    5. Call `getTopPostsSample(clubId, 5)` to get the text sample for Gemini
+    5. Call `getTopPostsSample(clubId, 5)` to get the text sample for the AI service
     6. Fetch the club document to get `clubName`, `bookTitle`, `bookAuthor`
-    7. Call `generateCapsuleSummary(...)` from `geminiClubs.ts`; if it throws, use the
+    7. Call `generateCapsuleSummary(...)` from the (removed) client AI module; if it throws, use the
        fallback string: `"Summary could not be generated. The club memories are preserved above."`
     8. Construct a `ClubCapsule` object and call `saveCapsule(capsule)`
     9. On any error after step 1: club is already closed — log the error but do not revert

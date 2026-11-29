@@ -557,23 +557,20 @@ statuses → re-run import → confirm "X books already in library" and 0 new bo
 ## Advanced Features
 
 These features are planned for a future phase once the core app is stable and deployed.
-They extend the reading module with AI capabilities powered by Google Gemini Flash.
+Some of them (US10, US11) are AI capabilities; see the status note below.
 
-> **Status (v0.17.1) — REMOVED, re-implementation PLANNED.** The first Gemini integration
-> called the API directly from the browser with `VITE_GEMINI_API_KEY`, which Vite copies into
-> the public JS bundle. That integration was removed in v0.17.1 (AI cover scan, AI discussion
-> questions, "Catch up" summary, AI capsule summary; milestone prompts fell back to a fixed
-> question). The same AI support WILL be implemented again, but only behind a server-side
-> endpoint that satisfies the **AI Security Requirements (FR-046–FR-058)** below.
-> Tracked in `tasks.md` → **Phase 36**. Until Phase 36 ships, no AI feature may call Gemini
-> from the client.
+> **Status — AI capabilities are FUTURE and NOT SCHEDULED.** No AI provider is integrated or selected.
+> The earlier browser-side AI integration was removed in v0.17.1 (AI cover scan, AI discussion
+> questions, "Catch up" summary, AI capsule summary; milestone prompts use a fixed question) because
+> a key in a `VITE_*` variable ends up in the public bundle. If AI support is ever added, it MUST
+> satisfy the **AI Security Requirements (FR-046–FR-058)** below. See `tasks.md` → Phase 36 (reserved).
 
-### AI Security Requirements (FR-046–FR-058) — apply to every AI feature
+### AI Security Requirements (FR-046–FR-058) — binding for any future AI feature
 
 - **FR-046**: AI requests MUST go through a server-side endpoint (Vercel serverless function).
-  The Gemini key MUST be a server-only secret: it MUST NOT use the `VITE_` prefix and MUST NOT
-  appear in the client bundle, git history, logs, error messages, or URLs (send it in the
-  `x-goog-api-key` header, never as a `?key=` query parameter).
+  The provider key MUST be a server-only secret: it MUST NOT use the `VITE_` prefix and MUST NOT
+  appear in the client bundle, git history, logs, error messages, or URLs (send it in a request
+  header, never as a query parameter).
 - **FR-047**: Every AI request MUST carry a Firebase ID token that the server verifies;
   unauthenticated requests are rejected (401).
 - **FR-048**: The server MUST authorize each operation against Firestore data, not against
@@ -599,12 +596,12 @@ They extend the reading module with AI capabilities powered by Google Gemini Fla
   hashed uid, status, and latency.
 - **FR-056**: Before a cover photo is sent to the AI provider the user MUST be informed that
   it goes to a third party. Catch-up summaries stay non-persistent (see FR-C19). The data-use
-  terms of the chosen Gemini API tier MUST be reviewed before launch.
+  terms of the chosen provider and tier MUST be reviewed before launch.
 - **FR-057**: When AI is unavailable (disabled, quota reached, upstream error) the UI MUST
   degrade gracefully: AI controls are hidden or disabled with a clear message and all
   non-AI flows keep working (as in v0.17.1).
-- **FR-058**: The build/CI MUST fail if a Gemini key variable is referenced from client code
-  or a Google API-key pattern (`AIza…`) appears in the source or the built bundle.
+- **FR-058**: The build/CI MUST fail if an AI provider key variable is referenced from client code
+  or a known API-key pattern appears in the source or the built bundle.
 
 ---
 
@@ -617,46 +614,21 @@ automatically fill in the title and author fields — no typing required.
 names. A photo scan eliminates friction and reduces mistakes, especially for books borrowed
 from a library or discovered in a bookshop.
 
-**Technology**: Google Gemini Flash 1.5 (free tier: 1,500 requests/day, 15 req/min).
-The model receives the cover image as base64 and a structured prompt; it returns the
-title and author as plain text which the app parses and injects into the form fields.
-
-**API**: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={VITE_GEMINI_API_KEY}`
-
-**Prompt**:
-```
-Look at this book cover image. Extract the book title and the author name.
-Reply in this exact format:
-Title: <title>
-Author: <author>
-If you cannot find a value, write "Unknown" for that field.
-```
-
-**Architecture — Simple (personal app)** — ⛔ REMOVED in v0.17.1; no longer acceptable
-(the key was exposed in the public bundle):
-- API key stored as `VITE_GEMINI_API_KEY` in Vercel environment variables
-- Call made directly from the browser (key is in the JS bundle but the app is personal)
-- Acceptable risk for a single-user personal PWA
-
-**Architecture — Safe (REQUIRED for the re-implementation, see FR-046–FR-058 and
-`tasks.md` Phase 36)**:
-- Add a Vercel serverless function at `/api/scan-cover`
-- Function receives base64 image, calls Gemini, returns title + author
-- API key never leaves the server — not visible in the browser bundle
+**Status**: ⏪ Removed in v0.17.1; future and not scheduled (needs an AI provider and a server-side endpoint, FR-046–FR-058).
 
 **Acceptance Scenarios**:
 
 1. **Given** the user is on the Add or Edit Book form, **When** they tap "Scan cover",
    **Then** the camera opens pointing at the back environment (back camera on mobile).
-2. **Given** a photo is taken, **When** Gemini processes it, **Then** a loading indicator
+2. **Given** a photo is taken, **When** the AI service processes it, **Then** a loading indicator
    is shown while waiting for the response (max ~3 seconds).
-3. **Given** Gemini returns a title and author, **When** the response is parsed, **Then**
+3. **Given** the AI service returns a title and author, **When** the response is parsed, **Then**
    the Title and Author fields are filled automatically.
 4. **Given** the fields are already filled, **When** a scan returns new values, **Then**
    a confirmation prompt asks the user before overwriting existing data.
-5. **Given** the image is unreadable (blurry, not a book cover), **When** Gemini cannot
+5. **Given** the image is unreadable (blurry, not a book cover), **When** the AI service cannot
    extract the data, **Then** a friendly error is shown and the fields are left unchanged.
-6. **Given** the API key is missing or the quota is exceeded, **When** the scan is
+6. **Given** the AI service is unavailable or the quota is exceeded, **When** the scan is
    attempted, **Then** a clear error message is shown with a fallback suggestion
    (type manually or search online).
 
@@ -671,15 +643,15 @@ appears correctly in the library.
 A reader wants to generate a short AI summary of a book based on the title and author,
 to jog their memory or fill in their notes when they finish reading.
 
-**Technology**: Same Gemini Flash API key as US10.
+**Status**: ⏳ Future and not scheduled; depends on the same AI capability as US10.
 
 **Acceptance Scenarios**:
 
 1. **Given** a book has a title and author, **When** the user taps "Generate summary" on
-   the book detail page, **Then** Gemini returns a 2–3 sentence summary of the book.
+   the book detail page, **Then** the AI service returns a 2–3 sentence summary of the book.
 2. **Given** a summary is generated, **When** the user accepts it, **Then** it is saved
    as a note on the book (new `notes` field on the `Book` entity).
-3. **Given** the book is unknown to Gemini, **When** a summary is requested, **Then** a
+3. **Given** the book is unknown to the AI service, **When** a summary is requested, **Then** a
    message indicates no summary could be generated.
 
 ---
