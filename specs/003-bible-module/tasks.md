@@ -13,7 +13,7 @@
 
 ## Pending
 - [ ] **T-B07 [P1 — blocked on license] Reina-Valera 1960.** Steps in [licensing.md](licensing.md):
-  1. Send the permission request to American Bible Society (licensing@americanbible.org).
+  1. Send the permission request to American Bible Society (licensing@americanbible.org) and ask the local Bible society which entity grants it for Colombia (routes A–E and the question list are in `licensing.md`).
   2. Depending on the answer, either (a) add a static provider with the licensed file and the exact
      copyright notice they require, or (b) add an API.Bible provider behind a Vercel serverless proxy
      (key server-side; ≤500 consecutive verses; cache ≤14 days; fair-use script) — reuse the Phase 36 pattern of spec 002.
