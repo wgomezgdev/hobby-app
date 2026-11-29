@@ -2,7 +2,7 @@
 
 A personal reading tracker PWA built with React, TypeScript, and MUI. Track your books, log reading sessions, save quotes, rate what you've read, and keep your library in sync across devices.
 
-**Current version: v0.19.1**
+**Current version: v0.20.0**
 
 ---
 
@@ -120,6 +120,11 @@ npm run typecheck  # TypeScript check only
 ---
 
 ## Changelog
+
+### v0.20.0
+- Redesigned Home screen: "Continue reading" hero card with a one-tap "Log session" button, compact library counts, Bible shortcut row, and a horizontal "Recently finished" strip (last 10 books, "See all" opens the Library filtered to Finished) instead of listing every finished book
+- Accessible profile button, a single page heading, progress bars with accessible names
+- Darker primary orange (#B5501A, 5.1:1 contrast with white) and secondary text colour for readable buttons and text across the app
 
 ### v0.19.1
 - Fix the bottom navigation on phones: tabs no longer spill past the screen edges and the add button is centred in its gap
