@@ -4,6 +4,7 @@
     "library": "Biblioteca",
     "stats": "Estadísticas",
     "profile": "Perfil",
+    "main": "Navegación principal",
     "addBook": "Agregar libro",
     "clubs": "Clubes"
   },
@@ -34,6 +35,12 @@
     "profileAria": "Perfil y ajustes",
     "logSessionFor": "Registrar sesión de {{title}}",
     "progressLabel": "Progreso de lectura",
+    "weekTitle": "Esta semana",
+    "streakDays": "Racha de {{count}} días",
+    "minutesThisWeek": "{{count}} min leídos esta semana",
+    "noReadingThisWeek": "Aún no registras lectura esta semana",
+    "dayRead": "{{day}}: leíste",
+    "dayNone": "{{day}}: sin lectura",
     "bibleTitle": "Biblia",
     "bibleSubtitle": "Lee en pestañas, cambia de versión e idioma"
   },

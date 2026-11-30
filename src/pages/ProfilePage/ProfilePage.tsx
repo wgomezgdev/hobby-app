@@ -214,6 +214,10 @@ export function ProfilePage() {
         </Button>
       </Box>
 
+      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', textAlign: 'center', mt: 3 }}>
+        Reading Pal v{__APP_VERSION__}
+      </Typography>
+
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
         <DialogTitle>{t('profile.restoreTitle')}</DialogTitle>
         <DialogContent>
