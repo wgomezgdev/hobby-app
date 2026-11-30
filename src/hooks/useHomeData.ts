@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
+import { computeWeekActivity } from '../utils/weekActivity';
 
 export function useHomeData() {
   return useLiveQuery(async () => {
@@ -13,6 +14,7 @@ export function useHomeData() {
     const readingCount = readingBooks.length;
     const finishedCount = finishedBooks.length;
     const pendingCount = books.filter(b => b.status === 'WANT_TO_READ').length;
-    return { readingCount, finishedCount, pendingCount, readingBooks, finishedBooks };
+    const week = computeWeekActivity(await db.sessions.toArray());
+    return { readingCount, finishedCount, pendingCount, readingBooks, finishedBooks, week };
   });
 }

@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'Reading Pal',
         short_name: 'Reading Pal',
         description: 'Your personal reading tracker',
-        theme_color: '#232A3D',
-        background_color: '#0B0E16',
+        theme_color: '#FFF8F2',
+        background_color: '#FFF8F2',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -40,6 +40,20 @@ export default defineConfig({
               cacheName: 'bible-text',
               expiration: { maxEntries: 300 },
               cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'google-fonts-css' },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-files',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
             },
           },
           {

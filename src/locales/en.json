@@ -4,6 +4,7 @@
     "library": "Library",
     "stats": "Stats",
     "profile": "Profile",
+    "main": "Main navigation",
     "addBook": "Add book",
     "clubs": "Clubs"
   },
@@ -34,6 +35,12 @@
     "profileAria": "Profile and settings",
     "logSessionFor": "Log session for {{title}}",
     "progressLabel": "Reading progress",
+    "weekTitle": "This week",
+    "streakDays": "{{count}}-day streak",
+    "minutesThisWeek": "{{count}} min read this week",
+    "noReadingThisWeek": "No reading logged this week yet",
+    "dayRead": "{{day}}: read",
+    "dayNone": "{{day}}: no reading",
     "bibleTitle": "Bible",
     "bibleSubtitle": "Read in tabs, switch version and language"
   },
