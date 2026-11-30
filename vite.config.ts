@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'Reading Pal',
         short_name: 'Reading Pal',
         description: 'Your personal reading tracker',
-        theme_color: '#FFF8F2',
-        background_color: '#FFF8F2',
+        theme_color: '#F4F7F2',
+        background_color: '#F4F7F2',
         display: 'standalone',
         start_url: '/',
         icons: [

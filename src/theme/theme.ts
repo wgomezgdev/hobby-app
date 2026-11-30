@@ -1,22 +1,25 @@
 import { createTheme } from '@mui/material';
 
 /**
- * Design tokens. Contrast (measured): primary #B5501A is 5.1:1 on white / 4.8:1 on the cream
- * background; text.secondary #6B4F32 is 7.2:1 on cream. The old brand orange #E07940 is only
- * 3.0:1 with white, so it is decoration-only (never used for text or button fills).
+ * Design tokens (forest palette). Contrast (measured): primary #1F6F54 is 6.1:1 with white and
+ * 5.6:1 on the #F4F7F2 background; text.secondary #4A5F54 is 6.4:1 on it; the outline colour
+ * #7C9A8B is 3.1:1 on white (non-text UI). The amber accent is decorative, never text.
  */
 export const tokens = {
-  cream: '#FFF8F2',
+  cream: '#F4F7F2',
   surface: '#FFFFFF',
-  track: '#F1E1D1',
-  hairline: '#EFDFCE',
-  tint: '#FBE6D6',
-  ink: '#2D1600',
-  inkSoft: '#6B4F32',
-  primary: '#B5501A',
-  primaryDark: '#8A3A10',
-  shadowSm: '0 1px 2px rgba(80,40,0,0.06), 0 2px 8px rgba(80,40,0,0.06)',
-  shadowMd: '0 2px 4px rgba(80,40,0,0.06), 0 8px 24px rgba(80,40,0,0.10)',
+  track: '#DCE7DF',
+  hairline: '#E1EAE3',
+  tint: '#DCEBE2',
+  ink: '#10231A',
+  inkSoft: '#4A5F54',
+  primary: '#1F6F54',
+  primaryDark: '#0E3A2B',
+  accent: '#E9A23B',
+  accentSoft: '#F3C26B',
+  outline: '#7C9A8B',
+  shadowSm: '0 1px 2px rgba(16,35,26,0.06), 0 2px 8px rgba(16,35,26,0.06)',
+  shadowMd: '0 2px 4px rgba(16,35,26,0.06), 0 8px 24px rgba(16,35,26,0.12)',
 } as const;
 
 const display = '"Fraunces", Georgia, "Times New Roman", serif';
@@ -25,11 +28,11 @@ const body = '"Inter", "Roboto", system-ui, -apple-system, "Segoe UI", sans-seri
 export const appTheme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: tokens.primary, dark: tokens.primaryDark, light: '#D9733A', contrastText: '#FFFFFF' },
-    secondary: { main: '#F4A261' },
+    primary: { main: tokens.primary, dark: tokens.primaryDark, light: '#3F9A7A', contrastText: '#FFFFFF' },
+    secondary: { main: '#E9A23B' },
     background: { default: tokens.cream, paper: tokens.surface },
     text: { primary: tokens.ink, secondary: tokens.inkSoft },
-    success: { main: '#3F6B25' },
+    success: { main: '#2E7D32' },
     error: { main: '#B3380A' },
     divider: tokens.hairline,
   },
@@ -62,7 +65,7 @@ export const appTheme = createTheme({
       styleOverrides: {
         root: { borderRadius: 999, minHeight: 44, paddingInline: 20 },
         sizeSmall: { minHeight: 36 },
-        outlined: { borderColor: '#C9AE95', '&:hover': { borderColor: tokens.primary, backgroundColor: tokens.tint } },
+        outlined: { borderColor: tokens.outline, '&:hover': { borderColor: tokens.primary, backgroundColor: tokens.tint } },
       },
     },
     MuiIconButton: { styleOverrides: { root: { minWidth: 44, minHeight: 44 } } },
@@ -75,11 +78,11 @@ export const appTheme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: { borderRadius: 14, backgroundColor: tokens.surface },
-        notchedOutline: { borderColor: '#C9AE95' },
+        notchedOutline: { borderColor: tokens.outline },
       },
     },
     MuiDialog: { styleOverrides: { paper: { borderRadius: 24 } } },
-    MuiFab: { styleOverrides: { root: { boxShadow: '0 6px 16px rgba(181,80,26,0.35)' } } },
+    MuiFab: { styleOverrides: { root: { boxShadow: '0 6px 16px rgba(31,111,84,0.35)' } } },
     MuiLinearProgress: { styleOverrides: { root: { borderRadius: 999, backgroundColor: tokens.track } } },
     MuiBottomNavigation: { styleOverrides: { root: { backgroundColor: 'transparent' } } },
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },

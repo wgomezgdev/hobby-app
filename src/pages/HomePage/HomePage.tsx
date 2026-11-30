@@ -36,7 +36,7 @@ function Cover({ book, width, height }: { book: Book; width: number; height: num
         src={book.cover}
         alt={book.title}
         onError={() => setImgError(true)}
-        sx={{ width, height, objectFit: 'cover', borderRadius: 1.5, flexShrink: 0, boxShadow: '0 6px 14px rgba(45,22,0,0.28)' }}
+        sx={{ width, height, objectFit: 'cover', borderRadius: 1.5, flexShrink: 0, boxShadow: '0 6px 14px rgba(16,35,26,0.28)' }}
       />
     );
   }
@@ -67,7 +67,7 @@ function ProgressBar({ value, height, label, onDark = false }: { value: number; 
           width: `${pct}%`,
           height: '100%',
           borderRadius: 999,
-          bgcolor: onDark ? '#FFE3CE' : 'primary.main',
+          bgcolor: onDark ? tokens.accentSoft : 'primary.main',
           transition: 'width 600ms cubic-bezier(0.2, 0.8, 0.2, 1)',
         }}
       />
@@ -153,7 +153,7 @@ export function HomePage() {
               borderRadius: 6,
               border: 'none',
               color: '#fff',
-              background: `linear-gradient(145deg, ${tokens.primary} 0%, #5A2208 100%)`,
+              background: `linear-gradient(145deg, ${tokens.primary} 0%, ${tokens.primaryDark} 100%)`,
               boxShadow: tokens.shadowMd,
               mb: 1.5,
             }}
@@ -167,7 +167,7 @@ export function HomePage() {
                   aria-hidden
                   sx={{ position: 'absolute', inset: '-20%', width: '140%', height: '140%', objectFit: 'cover', filter: 'blur(32px) saturate(1.2)', opacity: 0.5 }}
                 />
-                <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,14,0,0.55) 0%, rgba(30,14,0,0.88) 100%)' }} />
+                <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,24,17,0.55) 0%, rgba(8,24,17,0.88) 100%)' }} />
               </>
             )}
             <Box sx={{ position: 'relative', p: 2.5 }}>
@@ -274,7 +274,7 @@ export function HomePage() {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     bgcolor: read ? 'primary.main' : 'transparent',
                     color: '#fff',
-                    border: read ? 'none' : day.isFuture ? '2px dashed #D9C2AA' : `2px solid ${tokens.track}`,
+                    border: read ? 'none' : day.isFuture ? `2px dashed ${tokens.outline}` : `2px solid ${tokens.track}`,
                     outline: day.isToday ? `2px solid ${tokens.ink}` : 'none',
                     outlineOffset: 2,
                   }}

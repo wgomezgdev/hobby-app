@@ -35,6 +35,8 @@ export function Layout() {
   const activeTab = getActiveTab(location.pathname);
   const { user } = useAuth();
   const { t } = useTranslation();
+  // The add button lives where books are listed, not in the nav bar (keeps the bar uncrowded).
+  const showAdd = location.pathname === '/' || location.pathname === '/library';
 
   return (
     <Box sx={{
@@ -47,6 +49,22 @@ export function Layout() {
       <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, sm: 3 } }}>
         <Outlet />
       </Box>
+
+      {showAdd && (
+        <Fab
+          color="primary"
+          aria-label={t('nav.addBook')}
+          onClick={() => navigate('/books/new')}
+          sx={{
+            position: 'fixed',
+            right: 16,
+            bottom: 'calc(96px + env(safe-area-inset-bottom))',
+            zIndex: 99,
+          }}
+        >
+          <Add />
+        </Fab>
+      )}
 
       <Paper
         component="nav"
@@ -63,8 +81,8 @@ export function Layout() {
           borderRadius: 28,
           bgcolor: 'rgba(255,255,255,0.94)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid #EFDFCE',
-          boxShadow: '0 8px 28px rgba(80,40,0,0.16)',
+          border: '1px solid #E1EAE3',
+          boxShadow: '0 8px 28px rgba(16,35,26,0.16)',
         }}
       >
         <Box sx={{ position: 'relative' }}>
@@ -84,7 +102,6 @@ export function Layout() {
           >
             <BottomNavigationAction label={t('nav.home')} value="/" icon={<NavIcon active={activeTab === '/'}><Home /></NavIcon>} />
             <BottomNavigationAction label={t('nav.library')} value="/library" icon={<NavIcon active={activeTab === '/library'}><MenuBook /></NavIcon>} />
-            <BottomNavigationAction aria-hidden tabIndex={-1} sx={{ visibility: 'hidden', pointerEvents: 'none' }} value="" />
             <BottomNavigationAction label={t('nav.clubs')} value="/clubs" icon={<NavIcon active={activeTab === '/clubs'}><Groups /></NavIcon>} />
             <BottomNavigationAction label={t('nav.stats')} value="/stats" icon={<NavIcon active={activeTab === '/stats'}><BarChart /></NavIcon>} />
             <BottomNavigationAction
@@ -100,22 +117,6 @@ export function Layout() {
             />
           </BottomNavigation>
 
-          <Fab
-            color="primary"
-            aria-label={t('nav.addBook')}
-            size="large"
-            onClick={() => navigate('/books/new')}
-            sx={{
-              position: 'absolute',
-              top: '50%',
-              // Centre of the 3rd of 6 equal slots (the hidden spacer), not of the whole bar.
-              left: 'calc(100% * 2.5 / 6)',
-              transform: 'translate(-50%, -50%)',
-              zIndex: 1,
-            }}
-          >
-            <Add />
-          </Fab>
         </Box>
       </Paper>
     </Box>

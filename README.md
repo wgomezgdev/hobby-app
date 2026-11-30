@@ -2,7 +2,7 @@
 
 A personal reading tracker PWA built with React, TypeScript, and MUI. Track your books, log reading sessions, save quotes, rate what you've read, and keep your library in sync across devices.
 
-**Current version: v0.21.0**
+**Current version: v0.22.0**
 
 ---
 
@@ -120,6 +120,10 @@ npm run typecheck  # TypeScript check only
 ---
 
 ## Changelog
+
+### v0.22.0
+- New "forest" colour palette: green primary (#1F6F54, 6.1:1 with white), cool off-white background, amber accent; replaces the beige and brown scheme across the app, charts and PWA colours
+- Bottom navigation back to five evenly spaced tabs; the add-book button is now a floating button above the bar on Home and Library only
 
 ### v0.21.0
 - Visual refresh across the app: Fraunces display headings with Inter body text, rounder cards and pill buttons, softer shadows, visible keyboard focus ring and reduced-motion support

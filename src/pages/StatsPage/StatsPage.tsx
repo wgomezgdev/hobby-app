@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useStats } from '../../hooks/useStats';
 import { useStatsUiStore } from '../../stores/statsUiStore';
 
-const GENRE_COLORS = ['#E07940', '#F4A261', '#E9C46A', '#A8DADC', '#6A994E'];
+const GENRE_COLORS = ['#1F6F54', '#E9A23B', '#5FA38A', '#2E4A7D', '#C26A3D'];
 
 function formatHours(minutes: number): string {
   if (minutes < 60) return `${minutes}m`;
@@ -124,15 +124,15 @@ export function StatsPage() {
           </Box>
           <ResponsiveContainer width="100%" height={160}>
             <BarChart data={booksByMonth} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
-              <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#9E9E9E' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: '#9E9E9E' }} axisLine={false} tickLine={false} allowDecimals={false} />
+              <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#4A5F54' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fill: '#4A5F54' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <Tooltip
-                contentStyle={{ background: '#FFFFFF', border: '1px solid #F0E0D0', borderRadius: 8 }}
-                cursor={{ fill: 'rgba(224,121,64,0.08)' }}
+                contentStyle={{ background: '#FFFFFF', border: '1px solid #E1EAE3', borderRadius: 8 }}
+                cursor={{ fill: 'rgba(31,111,84,0.08)' }}
               />
               <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                 {booksByMonth.map((entry, index) => (
-                  <Cell key={index} fill={entry.count > 0 ? '#E07940' : '#F0E0D0'} />
+                  <Cell key={index} fill={entry.count > 0 ? '#1F6F54' : '#DCE7DF'} />
                 ))}
               </Bar>
             </BarChart>
