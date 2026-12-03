@@ -57,7 +57,7 @@ export const ClubPostCard = memo(function ClubPostCard({
       sx={{
         p: 2,
         mb: 1.5,
-        borderRadius: 2,
+        borderRadius: '16px',
         bgcolor: cardBg,
         border: '1px solid',
         borderColor: 'divider',

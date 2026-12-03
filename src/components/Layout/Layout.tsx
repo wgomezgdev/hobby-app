@@ -10,7 +10,7 @@ function NavIcon({ active, children }: { active: boolean; children: ReactNode })
   return (
     <Box
       sx={{
-        width: 56, height: 32, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        width: 56, height: 32, borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center',
         bgcolor: active ? 'primary.main' : 'transparent', color: active ? '#fff' : 'inherit',
         transition: 'background-color 200ms',
       }}
@@ -35,6 +35,8 @@ export function Layout() {
   const activeTab = getActiveTab(location.pathname);
   const { user } = useAuth();
   const { t } = useTranslation();
+  // The add button lives where books are listed, not in the nav bar (keeps the bar uncrowded).
+  const showAdd = location.pathname === '/' || location.pathname === '/library';
 
   return (
     <Box sx={{
@@ -48,6 +50,22 @@ export function Layout() {
         <Outlet />
       </Box>
 
+      {showAdd && (
+        <Fab
+          color="primary"
+          aria-label={t('nav.addBook')}
+          onClick={() => navigate('/books/new')}
+          sx={{
+            position: 'fixed',
+            right: 16,
+            bottom: 'calc(96px + env(safe-area-inset-bottom))',
+            zIndex: 99,
+          }}
+        >
+          <Add />
+        </Fab>
+      )}
+
       <Paper
         component="nav"
         aria-label={t('nav.main')}
@@ -60,20 +78,21 @@ export function Layout() {
           zIndex: 100,
           maxWidth: 560,
           mx: 'auto',
-          borderRadius: 28,
+          borderRadius: '32px',
           bgcolor: 'rgba(255,255,255,0.94)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid #EFDFCE',
-          boxShadow: '0 8px 28px rgba(80,40,0,0.16)',
+          border: '1px solid #E1EAE3',
+          boxShadow: '0 8px 28px rgba(16,35,26,0.16)',
         }}
       >
         <Box sx={{ position: 'relative' }}>
           <BottomNavigation
+            showLabels
             value={activeTab}
             onChange={(_, val) => navigate(val)}
             sx={{
               height: 64,
-              borderRadius: 28,
+              borderRadius: '32px',
               // MUI gives each action min-width 80px; six slots (5 tabs + the gap for the
               // add button) would then be wider than a phone and spill off both edges.
               '& .MuiBottomNavigationAction-root': { minWidth: 0, maxWidth: 'none', px: 0.5, color: 'text.secondary', gap: 0.25 },
@@ -84,7 +103,6 @@ export function Layout() {
           >
             <BottomNavigationAction label={t('nav.home')} value="/" icon={<NavIcon active={activeTab === '/'}><Home /></NavIcon>} />
             <BottomNavigationAction label={t('nav.library')} value="/library" icon={<NavIcon active={activeTab === '/library'}><MenuBook /></NavIcon>} />
-            <BottomNavigationAction aria-hidden tabIndex={-1} sx={{ visibility: 'hidden', pointerEvents: 'none' }} value="" />
             <BottomNavigationAction label={t('nav.clubs')} value="/clubs" icon={<NavIcon active={activeTab === '/clubs'}><Groups /></NavIcon>} />
             <BottomNavigationAction label={t('nav.stats')} value="/stats" icon={<NavIcon active={activeTab === '/stats'}><BarChart /></NavIcon>} />
             <BottomNavigationAction
@@ -100,22 +118,6 @@ export function Layout() {
             />
           </BottomNavigation>
 
-          <Fab
-            color="primary"
-            aria-label={t('nav.addBook')}
-            size="large"
-            onClick={() => navigate('/books/new')}
-            sx={{
-              position: 'absolute',
-              top: '50%',
-              // Centre of the 3rd of 6 equal slots (the hidden spacer), not of the whole bar.
-              left: 'calc(100% * 2.5 / 6)',
-              transform: 'translate(-50%, -50%)',
-              zIndex: 1,
-            }}
-          >
-            <Add />
-          </Fab>
         </Box>
       </Paper>
     </Box>

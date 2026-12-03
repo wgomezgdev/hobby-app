@@ -231,7 +231,7 @@ function StatChip({ label, count, muted = false }: { label: string; count: numbe
       sx={{
         border: '1px solid',
         borderColor: muted ? 'divider' : 'primary.light',
-        borderRadius: 2,
+        borderRadius: '16px',
         px: 1.5,
         py: 1,
         textAlign: 'center',
