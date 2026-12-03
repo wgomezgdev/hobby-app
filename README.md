@@ -2,7 +2,7 @@
 
 A personal reading tracker PWA built with React, TypeScript, and MUI. Track your books, log reading sessions, save quotes, rate what you've read, and keep your library in sync across devices.
 
-**Current version: v0.22.0**
+**Current version: v0.22.1**
 
 ---
 
@@ -120,6 +120,10 @@ npm run typecheck  # TypeScript check only
 ---
 
 ## Changelog
+
+### v0.22.1
+- Fix oversized corner radii (numeric `borderRadius` is multiplied by the theme radius, so the Home hero rendered as a 96 px blob and clipped its buttons); use explicit pixel radii
+- Bottom navigation always shows tab labels
 
 ### v0.22.0
 - New "forest" colour palette: green primary (#1F6F54, 6.1:1 with white), cool off-white background, amber accent; replaces the beige and brown scheme across the app, charts and PWA colours

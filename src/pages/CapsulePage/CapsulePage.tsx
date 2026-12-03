@@ -84,7 +84,7 @@ export function CapsulePage() {
       </Box>
 
       {capsule.generatedSummary && (
-        <Box sx={{ mb: 4, p: 3, bgcolor: 'background.paper', borderRadius: 2, border: '1px solid', borderColor: 'divider' }}>
+        <Box sx={{ mb: 4, p: 3, bgcolor: 'background.paper', borderRadius: '20px', border: '1px solid', borderColor: 'divider' }}>
           <Typography variant="body1" fontStyle="italic" sx={{ mb: 1 }}>
             {capsule.generatedSummary}
           </Typography>

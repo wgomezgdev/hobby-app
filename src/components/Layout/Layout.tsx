@@ -10,7 +10,7 @@ function NavIcon({ active, children }: { active: boolean; children: ReactNode })
   return (
     <Box
       sx={{
-        width: 56, height: 32, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        width: 56, height: 32, borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center',
         bgcolor: active ? 'primary.main' : 'transparent', color: active ? '#fff' : 'inherit',
         transition: 'background-color 200ms',
       }}
@@ -78,7 +78,7 @@ export function Layout() {
           zIndex: 100,
           maxWidth: 560,
           mx: 'auto',
-          borderRadius: 28,
+          borderRadius: '32px',
           bgcolor: 'rgba(255,255,255,0.94)',
           backdropFilter: 'blur(12px)',
           border: '1px solid #E1EAE3',
@@ -87,11 +87,12 @@ export function Layout() {
       >
         <Box sx={{ position: 'relative' }}>
           <BottomNavigation
+            showLabels
             value={activeTab}
             onChange={(_, val) => navigate(val)}
             sx={{
               height: 64,
-              borderRadius: 28,
+              borderRadius: '32px',
               // MUI gives each action min-width 80px; six slots (5 tabs + the gap for the
               // add button) would then be wider than a phone and spill off both edges.
               '& .MuiBottomNavigationAction-root': { minWidth: 0, maxWidth: 'none', px: 0.5, color: 'text.secondary', gap: 0.25 },

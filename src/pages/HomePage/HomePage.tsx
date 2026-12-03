@@ -36,7 +36,7 @@ function Cover({ book, width, height }: { book: Book; width: number; height: num
         src={book.cover}
         alt={book.title}
         onError={() => setImgError(true)}
-        sx={{ width, height, objectFit: 'cover', borderRadius: 1.5, flexShrink: 0, boxShadow: '0 6px 14px rgba(16,35,26,0.28)' }}
+        sx={{ width, height, objectFit: 'cover', borderRadius: '12px', flexShrink: 0, boxShadow: '0 6px 14px rgba(16,35,26,0.28)' }}
       />
     );
   }
@@ -44,7 +44,7 @@ function Cover({ book, width, height }: { book: Book; width: number; height: num
     <Box
       role="img"
       aria-label={book.title}
-      sx={{ width, height, bgcolor: tokens.tint, borderRadius: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+      sx={{ width, height, bgcolor: tokens.tint, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
     >
       <AutoStories sx={{ color: 'primary.main', fontSize: Math.min(width, height) / 2.4 }} />
     </Box>
@@ -99,10 +99,10 @@ export function HomePage() {
       <Box sx={{ p: 1 }} role="status" aria-label={t('home.myLibrary')}>
         <Skeleton width="40%" height={20} />
         <Skeleton width="60%" height={40} sx={{ mb: 2 }} />
-        <Skeleton variant="rounded" height={260} sx={{ mb: 2, borderRadius: 5 }} />
-        <Skeleton variant="rounded" height={120} sx={{ mb: 2, borderRadius: 4 }} />
-        <Skeleton variant="rounded" height={72} sx={{ mb: 1.5, borderRadius: 4 }} />
-        <Skeleton variant="rounded" height={64} sx={{ borderRadius: 4 }} />
+        <Skeleton variant="rounded" height={260} sx={{ mb: 2, borderRadius: '28px' }} />
+        <Skeleton variant="rounded" height={120} sx={{ mb: 2, borderRadius: '20px' }} />
+        <Skeleton variant="rounded" height={72} sx={{ mb: 1.5, borderRadius: '20px' }} />
+        <Skeleton variant="rounded" height={64} sx={{ borderRadius: '20px' }} />
       </Box>
     );
   }
@@ -150,7 +150,7 @@ export function HomePage() {
             sx={{
               position: 'relative',
               overflow: 'hidden',
-              borderRadius: 6,
+              borderRadius: '28px',
               border: 'none',
               color: '#fff',
               background: `linear-gradient(145deg, ${tokens.primary} 0%, ${tokens.primaryDark} 100%)`,
@@ -224,7 +224,7 @@ export function HomePage() {
           <Card key={book.id} sx={{ mb: 1.5, p: 1.5, display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <CardActionArea
               onClick={() => navigate(`/books/${book.id}`)}
-              sx={{ display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: 'flex-start', flexGrow: 1, minWidth: 0, borderRadius: 2 }}
+              sx={{ display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: 'flex-start', flexGrow: 1, minWidth: 0, borderRadius: '16px' }}
             >
               <Cover book={book} width={44} height={64} />
               <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -316,7 +316,7 @@ export function HomePage() {
       {/* Bible shortcut */}
       <Card sx={{ mb: 3, ...rise(4) }}>
         <CardActionArea onClick={() => navigate('/bible')} sx={{ px: 2, py: 1.5, minHeight: 68, display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: 'flex-start' }}>
-          <Box sx={{ width: 44, height: 44, borderRadius: 2, bgcolor: tokens.tint, color: 'primary.main', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <Box sx={{ width: 44, height: 44, borderRadius: '14px', bgcolor: tokens.tint, color: 'primary.main', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <MenuBook />
           </Box>
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -346,7 +346,7 @@ export function HomePage() {
               <Box component="li" key={book.id} sx={{ flex: 'none', width: 104, scrollSnapAlign: 'start' }}>
                 <ButtonBase
                   onClick={() => navigate(`/books/${book.id}`)}
-                  sx={{ display: 'block', textAlign: 'left', width: '100%', borderRadius: 1.5 }}
+                  sx={{ display: 'block', textAlign: 'left', width: '100%', borderRadius: '12px' }}
                 >
                   <Cover book={book} width={104} height={152} />
                   <Typography variant="caption" fontWeight={600} noWrap display="block" sx={{ mt: 1 }}>{book.title}</Typography>
